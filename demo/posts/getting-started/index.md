@@ -1,5 +1,6 @@
 ---
 title: Getting Started
+lang: en
 date: 2026-08-02
 updatedAt: 2026-11-25
 tags: guide, setup

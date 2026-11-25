@@ -1,5 +1,6 @@
 ---
 title: Friends Management
+lang: en
 date: 2026-08-07T07:41:27.554Z
 updatedAt: 2026-08-17T12:00:00.000Z
 tags: friends, guide

@@ -1,5 +1,6 @@
 ---
 title: Comments Configuration
+lang: en
 date: 2026-08-14
 updatedAt: 2026-08-17T12:00:00.000Z
 tags: comments, guide

@@ -1,5 +1,6 @@
 ---
 title: Markdown Showcase
+lang: en
 date: 2026-08-03
 updatedAt: 2026-11-25
 tags: markdown, demo

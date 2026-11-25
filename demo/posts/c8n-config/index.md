@@ -1,5 +1,6 @@
 ---
 title: Collections Guide
+lang: en
 date: 2026-08-07T07:40:52.022Z
 updatedAt: 2026-11-25
 tags: collections, guide

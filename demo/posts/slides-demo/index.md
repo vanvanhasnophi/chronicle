@@ -1,5 +1,6 @@
 ---
 title: Chronicle Presentation
+lang: en
 date: 2026-08-04
 updatedAt: 2026-11-25
 tags: slides, demo

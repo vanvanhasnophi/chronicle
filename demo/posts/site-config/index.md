@@ -1,5 +1,6 @@
 ---
 title: Site Configuration
+lang: en
 date: 2026-08-07T07:39:14.750Z
 updatedAt: 2026-11-25
 tags: guide, site

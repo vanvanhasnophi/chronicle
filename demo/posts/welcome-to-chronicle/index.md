@@ -1,5 +1,6 @@
 ---
 title: Welcome to Chronicle
+lang: en
 date: 2026-08-01
 updatedAt: 2026-08-17T12:00:00.000Z
 tags: chronicle, welcome, jamstack
