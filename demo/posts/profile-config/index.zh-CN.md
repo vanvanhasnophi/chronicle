@@ -1,6 +1,5 @@
 ---
 title: 个人资料配置
-aiTranslated: true
 sourceHash: d7f4be53
 ---
 

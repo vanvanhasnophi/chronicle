@@ -1,6 +1,5 @@
 ---
 title: 评论配置
-aiTranslated: true
 sourceHash: 6c927ee4
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: 欢迎来到 Chronicle
 summary: Chronicle 是一个本地优先、以 Git 为底层的 Jamstack 博客平台。没有服务器，没有数据库——只有 Markdown、YAML 和 Git。它的前端是一个轻量核心，功能则以插件形式注册。
-aiTranslated: true
 sourceHash: eff86744
 ---
 

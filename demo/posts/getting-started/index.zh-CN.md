@@ -1,6 +1,5 @@
 ---
 title: 快速开始
-aiTranslated: true
 sourceHash: 05c2f797
 ---
 

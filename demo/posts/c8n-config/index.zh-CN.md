@@ -1,6 +1,5 @@
 ---
 title: 合集指南
-aiTranslated: true
 sourceHash: 4bee2b91
 ---
 

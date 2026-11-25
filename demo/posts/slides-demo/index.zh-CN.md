@@ -1,6 +1,5 @@
 ---
 title: Chronicle 演示文稿
-aiTranslated: true
 sourceHash: c453959f
 marp: true
 theme: chronicle

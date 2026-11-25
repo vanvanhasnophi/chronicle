@@ -1,6 +1,5 @@
 ---
 title: 友链管理
-aiTranslated: true
 sourceHash: f3d4f8a5
 ---
 

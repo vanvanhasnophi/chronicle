@@ -1,6 +1,5 @@
 ---
 title: 站点配置
-aiTranslated: true
 sourceHash: 20b0a6f0
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: Chronicle 4.0 有什么新变化
 summary: Chronicle 4.0（Next Tale）带来版本化内容模型、文章译文、独立合集页面，以及更简单的新站创建方式。
-aiTranslated: true
 sourceHash: 5e9a5d1d
 ---
 

@@ -1,6 +1,5 @@
 ---
 title: Markdown 语法展示
-aiTranslated: true
 sourceHash: 66a25f7b
 ---
 
