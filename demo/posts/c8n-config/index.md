@@ -1,7 +1,7 @@
 ---
 title: Collections Guide
 date: 2026-08-07T07:40:52.022Z
-updatedAt: 2026-08-17T12:00:00.000Z
+updatedAt: 2026-11-25
 tags: collections, guide
 author: Eightyfor
 aiGenerated: true
@@ -184,3 +184,21 @@ In the Manager, collections are edited under **Settings → Collections** (the `
 **Test the order.** The sidebar, the detail tree, and collection-scoped prev/next all follow array order. Read through the sequence before publishing and swap nodes if the narrative flow feels wrong.
 
 **Add cover images.** A collection without a cover looks blank on the overview grid. Use a representative image — a screenshot, diagram, or custom illustration. The `asset://` protocol makes it easy to point at images from your media library.
+
+## What changed in 4.0
+
+- **Many-to-many membership** — a post can appear in several collections; the
+  index keeps every membership (with its group path) in collections.yml order.
+- **Collection flags** — `primary: true` marks the default collection when a
+  post belongs to several, `completed: true` badges a finished series, and
+  `appendMode: end|start` decides where the CMS inserts a new post.
+- **Per-collection pages** — each collection renders at
+  `/<locale>/collection/<slug>/` (slug from `slug:` or the name). The index at
+  `/<locale>/collection/` links to those pages instead of in-page anchors.
+- **Data/UI split** — the `collections` plugin owns parsing and membership; the
+  opt-in `magazine` plugin owns the collection pages, navigation and activity
+  entries. Disabling the data plugin removes the magazine UI automatically.
+
+This demo has two collections: **Chronicle Guide** (primary) and
+**Release Notes**. `Markdown Showcase` and this release post appear in both,
+and you can see the memberships as chips in the CMS post list.

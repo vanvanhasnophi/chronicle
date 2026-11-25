@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 date: 2026-08-02
-updatedAt: 2026-11-20T12:30:00.000Z
+updatedAt: 2026-11-25
 tags: guide, setup
 author: 
 aiGenerated: false
@@ -119,3 +119,29 @@ Every script lives in the root `package.json` and runs from the repository root.
 - Explore the **Markdown Showcase** post to see all formatting options
 - Set up a **Collection** to group related posts
 - Customize your site in **Settings → Template** (homepage, appearance, search)
+
+## Scaffold a new site
+
+```bash
+npm create chronicle-blog my-site
+cd my-site
+npm install
+npm run dev
+```
+
+The scaffolder copies the template, installs starter content in `data/` (one
+post, an about page and a draft privacy page), rewrites `package.json` and
+initialises git.
+
+## Upgrading a 3.x site
+
+4.0 pins the data layout with `contentModel: 1` and moves the about page into
+the `pages` collection. Run the migration from the repository root:
+
+```bash
+npm run migrate:v4 -- --dry-run   # review the plan
+npm run migrate:v4                # applies it, after writing a backup
+```
+
+The post URL layout is unchanged. See `docs/content-model.md` and
+`docs/versioning.md` for the full contract.

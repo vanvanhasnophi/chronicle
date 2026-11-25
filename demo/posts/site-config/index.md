@@ -1,7 +1,7 @@
 ---
 title: Site Configuration
 date: 2026-08-07T07:39:14.750Z
-updatedAt: 2026-08-17T12:00:00.000Z
+updatedAt: 2026-11-25
 tags: guide, site
 author: Eightyfor
 aiGenerated: true
@@ -364,3 +364,14 @@ Running **`node scripts/init-clean.mjs`** performs all three in order, returning
 - **`posts/<id>/index.md`** — each post (frontmatter + Markdown body); **`posts/index.json`** — the program-generated post index.
 
 Start with site config. Get the title, description, and appearance right. Then move on to profile, friends, and collections — each builds on what you set here.
+
+## 4.0 additions
+
+- `contentModel: 1` pins the data layout; the build refuses a newer model.
+- `magazine:` controls the collection UI (enabled by default, `covers` toggles
+  the cover images on the collection index).
+- `tags.yml` (separate file) adds tag descriptions and aliases.
+- `ai-enhance.enabled` turns on the AI summary/translation badge UI.
+
+The CMS writes this file with the YAML Document API, so hand-written comments
+and keys it does not edit survive a save.

@@ -1,3 +1,8 @@
+---
+kind: about
+status: published
+---
+
 ## About Chronicle
 
 Chronicle is a **local-first, git-backed Jamstack blogging platform**. It's built on the belief that your content should live on your terms — as plain files, in your control, forever.

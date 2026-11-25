@@ -1,0 +1,25 @@
+tags:
+  - name: guide
+    description: How-to guides for configuring and running Chronicle.
+    aliases: [guides, tutorial]
+  - name: collections
+    description: Collection trees, many-to-many membership and per-collection pages.
+    aliases: [collection]
+  - name: release
+    description: Chronicle release notes and upgrade notes.
+    aliases: [changelog, releases]
+  - name: markdown
+    description: Markdown rendering, syntax and plugins.
+  - name: demo
+    description: Demo content that ships with the template.
+  - name: setup
+    description: Installation, configuration and migration.
+  - name: slides
+    description: Marp-powered slide decks.
+  - name: welcome
+  - name: chronicle
+  - name: jamstack
+  - name: friends
+  - name: profile
+  - name: site
+  - name: comments

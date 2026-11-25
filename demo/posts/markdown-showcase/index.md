@@ -1,8 +1,9 @@
 ---
 title: Markdown Showcase
 date: 2026-08-03
-updatedAt: 2026-11-20T12:00:00.000Z
-tags: markdown, demo, featured
+updatedAt: 2026-11-25
+tags: markdown, demo
+featured: true
 author: 
 aiGenerated: false
 status: published
@@ -217,7 +218,7 @@ Wrap an image in a link and the image stays inline while the click follows the l
 
 [![Chronicle](icon.svg)](https://chr.eightyfor.top)
 
-The same rule applies to real badges. `[![Version](https://img.shields.io/badge/version-3.1.0-2f855a)](CHANGELOG.md)` renders the badge inline and points it at the changelog.
+The same rule applies to real badges. `[![Version](https://img.shields.io/badge/version-4.0.0-2f855a)](CHANGELOG.md)` renders the badge inline and points it at the changelog.
 
 ## Math with KaTeX
 

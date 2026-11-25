@@ -1,8 +1,9 @@
 ---
 title: Chronicle Presentation
 date: 2026-08-04
-updatedAt: 2026-08-17T12:00:00.000Z
-tags: slides, demo, featured
+updatedAt: 2026-11-25
+tags: slides, demo
+featured: true
 author: 
 aiGenerated: false
 status: published
