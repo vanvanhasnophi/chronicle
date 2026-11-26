@@ -1,25 +1,69 @@
 tags:
   - name: guide
     description: How-to guides for configuring and running Chronicle.
-    aliases: [guides, tutorial]
+    aliases:
+      - guides
+      - tutorial
+      - locale: zh-CN
+        name: 指南
   - name: collections
     description: Collection trees, many-to-many membership and per-collection pages.
-    aliases: [collection]
+    aliases:
+      - collection
+      - locale: zh-CN
+        name: 合集
   - name: release
     description: Chronicle release notes and upgrade notes.
-    aliases: [changelog, releases]
+    aliases:
+      - changelog
+      - releases
+      - locale: zh-CN
+        name: 发布
   - name: markdown
     description: Markdown rendering, syntax and plugins.
+    aliases:
+      - locale: zh-CN
+        name: Markdown
   - name: demo
     description: Demo content that ships with the template.
+    aliases:
+      - locale: zh-CN
+        name: 演示
   - name: setup
     description: Installation, configuration and migration.
+    aliases:
+      - locale: zh-CN
+        name: 安装
   - name: slides
     description: Marp-powered slide decks.
+    aliases:
+      - locale: zh-CN
+        name: 幻灯片
   - name: welcome
+    aliases:
+      - locale: zh-CN
+        name: 欢迎
   - name: chronicle
+    aliases:
+      - locale: zh-CN
+        name: Chronicle
   - name: jamstack
+    aliases:
+      - locale: zh-CN
+        name: Jamstack
   - name: friends
+    aliases:
+      - locale: zh-CN
+        name: 友链
   - name: profile
+    aliases:
+      - locale: zh-CN
+        name: 个人资料
   - name: site
+    aliases:
+      - locale: zh-CN
+        name: 站点
   - name: comments
+    aliases:
+      - locale: zh-CN
+        name: 评论
