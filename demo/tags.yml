@@ -4,6 +4,7 @@ tags:
     aliases:
       - guides
       - tutorial
+      - manual
       - locale: zh-CN
         name: 指南
   - name: collections
@@ -15,13 +16,13 @@ tags:
   - name: release
     description: Chronicle release notes and upgrade notes.
     aliases:
-      - changelog
       - releases
       - locale: zh-CN
         name: 发布
   - name: markdown
     description: Markdown rendering, syntax and plugins.
     aliases:
+      - md
       - locale: zh-CN
         name: Markdown
   - name: demo
@@ -37,6 +38,7 @@ tags:
   - name: slides
     description: Marp-powered slide decks.
     aliases:
+      - PPT
       - locale: zh-CN
         name: 幻灯片
   - name: welcome
@@ -50,7 +52,7 @@ tags:
   - name: jamstack
     aliases:
       - locale: zh-CN
-        name: Jamstack
+        name: JAM技术栈
   - name: friends
     aliases:
       - locale: zh-CN
@@ -58,7 +60,7 @@ tags:
   - name: profile
     aliases:
       - locale: zh-CN
-        name: 个人资料
+        name: 档案
   - name: site
     aliases:
       - locale: zh-CN
@@ -67,3 +69,11 @@ tags:
     aliases:
       - locale: zh-CN
         name: 评论
+  - name: appearance
+    aliases:
+      - locale: zh-CN
+        name: 外观
+  - name: archive
+    aliases:
+      - locale: zh-CN
+        name: 归档

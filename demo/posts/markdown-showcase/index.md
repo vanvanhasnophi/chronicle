@@ -93,7 +93,7 @@ An alert can hold more than one block — only the first paragraph carries the m
 ### Task Lists
 
 - [x] Build the CMS
-- [x] Ship 3.x
+- [x] Ship 4.0
 - [ ] Achieve world domination
 
 Task lists render as interactive checkboxes; the box state is controlled by the `[x]` / `[ ]` marker.
@@ -113,10 +113,11 @@ The `:---` markers control column alignment — left, center, and right, as show
 
 - External: [Chronicle](https://chr.eightyfor.top)
 - Internal post: [Welcome to Chronicle](post://welcome-to-chronicle)
+- Internal page: [Manual](page://manual)
 - Shared asset: [meow.jpg](asset://meow.jpg)
 - Markdown document: [README](https://github.com/vanvanhasnophi/chronicle/blob/main/README.md)
 
-The `post://<id>` protocol links to another post by its **id** — the same id that appears in the address bar and keys `posts/index.json`. Because the id never changes, internal links stay valid across renames.
+The `post://<id>` and `page://<slug>` protocols link by **id/slug**, not by a hard-coded language path. They resolve to `/{current-locale}/post/<id>` and `/{current-locale}/p/<slug>`. Because the id never changes, internal links stay valid across renames.
 
 **Links and file cards are two different things.** A URL that ends in a previewable extension (`.pdf`, `.txt`, `.zip`, `.docx`, audio, video …) becomes a file card. Everything else stays a plain inline link — including Markdown documents, so `[English](README.md)` is always a link and never a card.
 
@@ -259,6 +260,28 @@ Wrap any content — text, lists, even code blocks — in `<details>` / `<summar
 ---
 
 Above the line is one section; below is another.
+
+## Profile Card
+
+A little structured HTML can still become a designed component. This profile card is plain markup plus the Markdown stylesheet:
+
+<div class="profile-card">
+  <div class="profile-card__header">
+    <div class="profile-card__avatar">
+      <img src="/assets/meow.jpg" alt="Eightyfor" width="72" height="72" sizes="72px" />
+    </div>
+    <div class="profile-card__identity">
+      <div class="profile-card__name">Eightyfor</div>
+      <div class="profile-card__role">Local-first blog author</div>
+    </div>
+  </div>
+  <p class="profile-card__bio">Writing about Astro, local data and the small tools that keep a blog yours.</p>
+  <div class="profile-card__links">
+    <a class="profile-card__link" href="https://github.com/vanvanhasnophi/chronicle">GitHub</a>
+    <a class="profile-card__link" href="https://chr.eightyfor.top">Website</a>
+    <a class="profile-card__link" href="mailto:hello@example.com">Email</a>
+  </div>
+</div>
 
 ## The `data/` Layout Behind This Post
 

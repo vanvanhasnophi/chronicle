@@ -1,189 +1,135 @@
 ---
-title: 合集指南
-sourceHash: 4bee2b91
+title: 合集配置
+lang: zh-CN
+sourceHash: 02691139
 ---
 
-`data/collections.yml` 可以让你把文章归入具名序列，并为其配上专属的总览页、文章侧边导航面板，以及限定在合集范围内的上一篇/下一篇导航。这是 Chronicle 最接近目录的功能——读者可以像读一本书一样浏览某个合集，按照你定义的顺序从一篇文章走到下一篇。
+合集把零散文章组织成有顺序的系列。一个合集就是一棵由文章 id 和 group 组成的树；站点会生成 `/collection/` 总览、`/collection/<slug>/` 详情页，并在属于该合集的文章页上显示可选的导航面板。
 
-## 为什么使用合集
+![合集页面](collection.png "带封面和节点树的合集页面")
 
-标签是松散、联想式的；一篇文章可以带五个标签，却依然很难按顺序找到它。合集则是有意为之的。它强制规定一种顺序和一条叙事线索。适合用在：
+## 数据位置
 
-- **教程系列**——一条线性序列，比如《用 Chronicle 搭建博客》，从第一性原理一路讲到部署。
-- **主题深入探讨**——你所有的 Rust 文章，从基础到进阶组织起来。
-- **精选阅读路径**——一个“2026 年度精选”合集，跨标签、跨日期精挑细选。
-
-合集并不取代标签——而是与标签互补。一篇文章可以同时属于多个合集，也可以带标签。通过搜索进来的读者能得到标签语境；通过合集进来的读者则能得到一条引导路径。
-
-合集系统以三种界面呈现：
-
-1. **总览页**（`/collections`）——由合集卡片组成的网格，卡片带封面图、名称和描述。点击卡片会下钻到该合集的详情树视图。
-2. **文章侧边栏面板**——在属于某个合集的文章页上，侧边栏（桌面端）或悬浮入口（移动端）会显示合集树，当前文章高亮显示，分组可点击展开与折叠。
-3. **合集范围内的上一篇/下一篇**——当文末导航范围设为“同一合集内”时，读者会完全按照你定义的顺序在文章之间移动。
-
-总览页和侧边栏面板都由合集插件的 `enabled` 开关控制。合集范围内的上一篇/下一篇则与它无关。
-
-## 数据结构
-
-`collections.yml` 是一个由合集对象组成的**顶层数组**。每个合集都包含元数据，以及一棵有序的节点树。节点有两种类型：`post`（引用一篇文章的叶子节点）和 `group`（带标题和嵌套子节点的分支节点）。分组可以嵌套任意深度。
-
-### 合集字段
-
-| 字段 | 描述 | 数据类型 | 示例 |
-| --- | --- | --- | --- |
-| `name` | 便于人阅读的合集标题。必填。最多 60 个字符。 | string | `Chronicle Guide` |
-| `slug` | URL 安全的标识符。必填。只能使用小写字母、数字和连字符——`^[a-z0-9]+(?:-[a-z0-9]+)*$`。最多 60 个字符。 | string | `chronicle-guide` |
-| `description` | 简短摘要，显示在总览卡片和详情视图页头。最多 300 个字符。 | string | `Everything you need to get started.` |
-| `cover` | 总览卡片使用的可选图片；在详情视图中还会兼作模糊的全页背景。支持 `asset://` 和外部 URL。 | string | `asset://covers/chronicle-guide.webp` |
-| `nodes` | 由文章节点和分组节点组成的有序树。**数组顺序即导航顺序。** | array | 见下文 |
-
-### 文章节点
-
-| 字段 | 描述 | 数据类型 | 示例 |
-| --- | --- | --- | --- |
-| `type` | 判别字段。始终为字面字符串 `"post"`。由 CMS 自动设置。 | `"post"` | `post` |
-| `id` | 目标文章的 slug——即它在 `data/posts/` 下的目录名。必须对应一篇已发布的文章。 | string | `site-config` |
-
-`type: post` 会生成一个可点击的导航链接，带文章图标（如果是 Marp 演示文稿则用幻灯片图标）。`id` 就是文章的目录名——不是 UUID，也不是文件路径。构建导航序列时，引用未发布文章的节点会被跳过，因此你可以先起草一篇文章、把它加进合集，之后再发布。
-
-### 分组节点
-
-| 字段 | 描述 | 数据类型 | 示例 |
-| --- | --- | --- | --- |
-| `type` | 判别字段。始终为字面字符串 `"group"`。由 CMS 自动设置。 | `"group"` | `group` |
-| `title` | 在导航树中显示的分组标题。必填。 | string | `Configuration` |
-| `children` | 由文章节点和分组节点组成的嵌套数组。分组可以嵌套任意深度。 | array | `[{ type: post, id: ... }]` |
-
-`type: group` 会渲染出一个可折叠区块，带文件夹图标和折叠箭头。标题只负责展开或折叠该分组——它本身不导航。请使用有描述性的标题：“Configuration”能告诉读者里面有什么，“第 2 部分”则不能。`children` 数组为空的分组仍会渲染为标题，只是没有可展开的内容。嵌套顺序遵循与顶层 `nodes` 相同的规则——数组顺序即渲染顺序。
-
-## 示例
-
-```yaml
-- name: Chronicle Guide
-  slug: chronicle-guide
-  description: Everything you need to get started with Chronicle.
-  cover: asset://covers/chronicle-guide.webp
-  nodes:
-    - id: welcome-to-chronicle
-      type: post
-    - type: group
-      title: Configuration
-      children:
-        - id: site-config
-          type: post
-        - id: profile-config
-          type: post
-        - id: c8n-config
-          type: post
-        - id: friend-config
-          type: post
-    - id: markdown-showcase
-      type: post
+```text
+data/
+  plugins/collections/config.yml      插件开关 + 文章导航
+  plugins/collections/content.yml     合集树
 ```
 
-注意顺序：这篇文章位于 `Configuration` 分组内，因此在侧边栏和合集范围内的上一篇/下一篇中，它排在 `profile-config` 与 `friend-config` 之间——与日期无关。
+旧站点可以保留 `data/collections.yml` 或 `data/site.yml` 里的 `collections:` 区块，插件会做兼容读取。Manager 写的是 4.0 文件。
 
-## 总览页
+配置：
 
-`/collections` 路由会渲染一个合集卡片网格。每张卡片显示封面图（如果设置了）、合集名称，以及截断为两行的描述。卡片的排列顺序即 `collections.yml` 的数组顺序。
+```yaml
+# data/plugins/collections/config.yml
+enabled: true
+post:
+  collectionNav:
+    enabled: true
+    alwaysCollapsed: false
+```
 
-![带封面图的合集总览网格](image.png "展示带封面图、名称和描述的合集卡片页面" =70%x)\
+- `enabled` 是插件开关。
+- `post.collectionNav.enabled` 控制文章页是否显示合集面板。
+- `post.collectionNav.alwaysCollapsed` 让面板默认折叠。
 
-### 详情视图
-
-点击卡片会下钻到合集详情视图：与侧边栏相同的展开/折叠树，并有一个“返回列表”按钮回到网格。选中的合集记录在 URL hash 中，因此详情视图可以作为深链接分享，刷新后也不会丢失。当合集带有封面时，封面会成为模糊的全页背景，树的下方覆盖一层深色蒙层。
-
-![合集详情视图](image-2.png "带模糊封面背景和可展开树的详情视图" =70%x)\
-
-## 文章侧边栏面板
-
-属于某个合集的文章页会在内容旁边渲染一个导航面板。桌面端它是固定侧边栏；在 768px 断点以下，它收起为一个悬浮按钮，点击后打开浮层。当前文章以激活态高亮，包含它的分组会自动展开——同级其他分组保持折叠，直到被点击。
-
-![合集侧边栏中的文章节点](image-3.png "合集侧边栏中带文章图标和标题的文章节点" =70%x)\
-
-当一篇文章属于多个合集时，面板页头会出现一个下拉切换器，并预选第一个匹配的合集；切换选项会按所选合集重新渲染树。
-
-## 设置
-
-### 插件开关——`collections` 部分
-
-合集是一个**插件**。`/collection` 页面和文章侧边栏面板都由 `site.yml` 中插件的 `enabled` 开关控制：
+## 合集字段
 
 ```yaml
 collections:
-  enabled: true
+  - name: 4.0 Manual
+    slug: 4-0-manual
+    description: Task-oriented documentation for Chronicle 4.0.
+    cover: /branding/collection-4-0.png
+    primary: true
+    appendMode: end
+    completed: false
+    i18n:
+      zh-CN:
+        name: 4.0 手册
+        description: 面向任务的 Chronicle 4.0 文档。
+    nodes:
+      - id: getting-started
+        type: post
+      - id: ''
+        type: group
+        title: Configuration
+        i18n:
+          zh-CN:
+            title: 配置
+        children:
+          - id: site-config
+            type: post
+          - id: profile-config
+            type: post
 ```
 
-当设为 `false`（或移除该插件）时，`/collection` 路由不再生成（访问它会返回 404），文章侧边栏面板——包括它的移动端悬浮入口——会消失，首页的合集区块也会消失。合集范围内的上一篇/下一篇仍然可用：它从文章索引读取合集归属关系，而不是从页面读取。
+| 字段 | 作用 |
+|---|---|
+| `name` / `slug` | 合集名称和 URL 标识，都必填。 |
+| `description` | 显示在合集总览和详情页。 |
+| `cover` | 可选封面。 |
+| `nodes` | 文章和 group 组成的有序树。 |
+| `primary` | 文章属于多个合集时的默认合集。 |
+| `completed` | 表示系列已经完结。 |
+| `appendMode` | CMS 新增文章时插到 `end` 还是 `start`。 |
+| `i18n` | 按语言覆盖名称/标题和描述。 |
 
-### `post.collectionNav`——侧边栏面板设置
+## 节点类型
 
-该面板在 `site.yml` 的 `post` 下配置：
+**文章节点**按 id 引用已有文章：
 
 ```yaml
-post:
-  collectionNav:
-    enabled: true          # false → 面板永不渲染
-    alwaysCollapsed: false # true → 在宽屏上永不自动展开
+- id: comments-config
+  type: post
 ```
 
-- `enabled`——文章侧边栏面板的总开关。设为 `false` 时，即使插件是开启的，面板也不会渲染。
-- `alwaysCollapsed`——设为 `true` 时，面板初始为折叠状态，在宽屏上永不自动展开；需要读者主动打开。
-
-### 上一篇/下一篇——合集范围
-
-文末导航在 `post.endOfArticle` 下配置：
+**Group** 是一个带子节点的标题：
 
 ```yaml
-post:
-  endOfArticle:
-    prevNext: true
-    prevNextMode: both         # both | next-only
-    prevNextScope: collection  # global（按日期）| collection（节点顺序）
-    prevNextOrder: desc        # 仅 global 范围生效——collection 范围内忽略
+- id: ''
+  type: group
+  title: Configuration
+  children:
+    - id: site-config
+      type: post
 ```
 
-当 `prevNextScope: collection` 时，上一篇/下一篇遵循文章在 `collections.yml` 中所属合集的**节点顺序**。日期和 `prevNextOrder` 都不起作用——合集范围生效时，设置界面甚至会禁用 `prevNextOrder`，因为顺序由合集本身定义。
+Group 的 `id` 必须为空，读者看到的是 `title`。Group 可以嵌套。`nodes` 里的顺序就是合集页和文章侧栏的顺序。
 
-合集范围的行为规则：
+## 路由与导航
 
-- **第一篇文章**——没有上一篇；在 `both` 模式下会显示一个“已是第一篇”的占位符，以保持双列布局稳定。
-- **最后一篇文章**——没有下一篇；会渲染一个“已是最后一篇”的占位符，而不是让导航消失。
-- **不属于任何合集**——在合集范围下，不属于任何合集的文章完全不显示上一篇/下一篇。
-- **排除幻灯片**——Marp 幻灯片文章从不参与：幻灯片页面不渲染上一篇/下一篇，且幻灯片文章会从其他文章的序列中被过滤掉。
-- **next-only 模式**——上一篇那一侧被完全移除（链接和占位符都没有）；只渲染下一篇一列，若没有下一篇则显示最后一篇的占位符。
-- **未发布文章**——引用草稿的节点会从序列中剔除，因此空缺会自然闭合。
+- `/collection/` —— 所有可见合集，带封面和描述。
+- `/collection/<slug>/` —— 单个合集，按树形展示。
+- 文章侧栏 —— `post.collectionNav.enabled` 为 true 时显示合集面板。
+- 上一篇/下一篇 —— 由 reading-experience 插件配置；当它的 `prevNextScope` 为 `collection` 时，导航按合集顺序走，而不是全局文章顺序。
 
-## 反向索引
+一篇文章可以属于多个合集。需要默认值时用 `primary` 合集。
 
-构建时，索引器会读取 `posts/` 和 `collections.yml`，并为每一篇属于合集的文章，在 `posts/index.json` 中写入两个派生字段：
+## 封面
 
-- `collection`——合集名称（如果一篇文章属于多个合集，则映射到包含它的**最后一个**合集）。
-- `collectionPath`——穿过树的面包屑式路径，例如 `Chronicle Guide / Configuration`。
+封面显示在合集卡片和详情页顶部。封面怎么展示由 magazine 插件负责（`data/plugins/magazine/config.yml`，`covers: true`）；合集本身只保存图片路径。
 
-模板会读取这些字段，用于侧边栏面板、面包屑以及合集范围内的上一篇/下一篇。`index.json` 由程序生成——绝不要手工编辑；每次构建前它都会从各目录重新构建。
+用宽图（大约 16:9 或更宽），主体尽量靠近中心。详情页会把同一张图同时用作模糊的全屏背景和清晰的页头。
 
-## CMS 入口
+## 在 Manager 中编辑
 
-在管理器中，合集在**设置 → 合集**下编辑（`chronicle:collections` schema）。节点树编辑器可以通过文章选择器插入文章节点，以及带嵌套子节点的分组节点，然后把 `collections.yml` 写回磁盘——你很少需要手动改 YAML。
+打开 **Settings → Plugins → Collections**：
 
-## 设计优秀的合集
+- 增删、排序合集；
+- 在树里拖动文章和 group；
+- 选择封面；
+- 编辑本地化的名称和描述；
+- 设置 `primary`、`completed`、`appendMode`。
 
-**从小处着手。** 三篇讲完整故事的文章胜过十五篇抓不住主线的文章。之后你仍可以把节点插入任意位置。
+Manager 写入 `data/plugins/collections/content.yml`。如果手改，文章 id 必须和文章目录/文件名一致；不存在的 id 会被跳过，不会生成死链接。
 
-**使用有描述性的分组标题。**“Configuration”能告诉读者这一节里有什么。像“第 2 部分”这样的泛泛标签什么也传达不了。
+## 4.0 的变化
 
-**不要照搬你的归档。** 如果每篇文章都恰好属于一个合集，你的合集就只是重复了博客索引。让一些文章自由游离吧——合集应该是有意挑选的子集，而不是另一份站点地图。
+- 内容从 `data/collections.yml` 移到 `data/plugins/collections/content.yml`。
+- 行为设置移到 `data/plugins/collections/config.yml`。
+- 合集编辑器改成树形控件，group 可以嵌套。
+- 封面和本地化描述有了专门字段。
+- 文章侧栏改成插件设置，不再是核心页面设置。
 
-**测试顺序。** 侧边栏、详情树以及合集范围内的上一篇/下一篇都遵循数组顺序。发布前通读一遍序列，如果叙事流畅度不对就调换节点。
-
-**添加封面图。** 没有封面的合集在总览网格上看起来是空白的。请使用有代表性的图片——截图、示意图或自定义插画。`asset://` 协议让你可以轻松指向媒体库中的图片。
-
-## 4.0 版有哪些变化
-
-- **多对多归属**——一篇文章可以出现在多个合集中；索引会按照 collections.yml 的顺序保留每一条归属（及其分组路径）。
-- **合集标记**——`primary: true` 用于在一篇文章属于多个合集时标记默认合集，`completed: true` 为已完结的系列加上标记，`appendMode: end|start` 决定 CMS 把新文章插入到哪里。
-- **按合集划分的页面**——每个合集渲染在 `/<locale>/collection/<slug>/`（slug 来自 `slug:` 或名称）。`/<locale>/collection/` 的索引会链接到这些页面，而不是页内锚点。
-- **数据与界面分离**——`collections` 插件负责解析和归属关系；按需启用的 `magazine` 插件负责合集页面、导航和动态条目。禁用数据插件会自动移除 magazine 界面。
-
-这个演示站点有两个合集：**Chronicle Guide**（主合集）和 **Release Notes**。`Markdown Showcase` 和这篇发布文章同时出现在两者中，你可以在 CMS 的文章列表里看到这些归属关系以标签片的形式显示。
+旧文件仍然能构建，但新合集应该使用插件路径。

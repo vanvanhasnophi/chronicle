@@ -1,199 +1,761 @@
 {
-  "c8n-config": {
-    "title": "Collections Guide",
-    "date": "2026-08-07T07:40:52.022Z",
-    "tags": [
-      "collections",
-      "guide"
-    ],
-    "status": "published",
-    "summary": "data/collections.yml lets you group articles into named sequences with a dedicated overview page, an article-side navigation panel, and collection-scoped…",
-    "font": "sans",
-    "author": "Eightyfor",
-    "authors": [
-      "Eightyfor"
-    ],
-    "aiGenerated": true,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide / Configuration"
+  "indexVersion": 2,
+  "posts": [
+    {
+      "id": "3x-collections",
+      "title": "3.x Collections",
+      "date": "2026-08-05",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "archive"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "3.x 合集"
+      },
+      "translationSummaries": {
+        "zh-CN": "3.x 通过 collections 插件把文章分组。合集按文章 id 列出节点，合集页渲染树，文章侧栏显示当前合集。"
+      },
+      "translationTags": {
+        "zh-CN": [
+          "guide",
+          "archive"
+        ]
+      },
+      "status": "published",
+      "summary": "3.x grouped posts through the collections plugin. A collection listed its posts by id; the collection page rendered the tree, and the post…",
+      "image": "/branding/og-aurora.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "3.x Manual",
+            "path": "3.x Manual / Guides",
+            "slug": "3-x-manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3x-comments",
+      "title": "3.x Comments",
+      "date": "2026-08-07",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "archive"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "3.x 评论"
+      },
+      "translationSummaries": {
+        "zh-CN": "3.x 的评论配置在 data/site.yml 顶层："
+      },
+      "translationTags": {
+        "zh-CN": [
+          "guide",
+          "archive"
+        ]
+      },
+      "status": "published",
+      "summary": "In 3.x comments were configured at the top level of data/site.yml:",
+      "image": "/branding/og-aurora.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "3.x Manual",
+            "path": "3.x Manual / Guides",
+            "slug": "3-x-manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3x-friends",
+      "title": "3.x Friends",
+      "date": "2026-08-06",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "archive"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "3.x 友链"
+      },
+      "translationSummaries": {
+        "zh-CN": "3.x 的友链页读取 data/friends.yml，每个条目渲染成一张卡片：名称、描述、头像和链接。"
+      },
+      "translationTags": {
+        "zh-CN": [
+          "guide",
+          "archive"
+        ]
+      },
+      "status": "published",
+      "summary": "The 3.x friends page read data/friends.yml and rendered each entry as a card with name, description, avatar and URL.",
+      "image": "/branding/og-aurora.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "3.x Manual",
+            "path": "3.x Manual / Guides",
+            "slug": "3-x-manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3x-getting-started",
+      "title": "3.x Getting Started",
+      "date": "2026-08-02",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "archive"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "3.x 快速开始"
+      },
+      "translationSummaries": {
+        "zh-CN": "这是 3.x 的归档安装指南。3.x 是 Node + Astro + Vue CMS + data/ 目录的结构；4.0 的整体布局接近，但部分路径和配置键已经变化。"
+      },
+      "translationTags": {
+        "zh-CN": [
+          "guide",
+          "archive"
+        ]
+      },
+      "status": "published",
+      "summary": "This is the archived 3.x setup guide. Chronicle 3.x was a Node-based Astro site with a Vue CMS and a data/ directory; the 4.0 layout is…",
+      "image": "/branding/og-aurora.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "3.x Manual",
+            "path": "3.x Manual / Guides",
+            "slug": "3-x-manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3x-manual",
+      "title": "3.x Manual",
+      "date": "2026-08-01",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "archive"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "3.x 手册"
+      },
+      "translationSummaries": {
+        "zh-CN": "这个合集是 Chronicle 3.x 的冻结手册，覆盖安装、站点配置、个人资料、合集、友链和评论在 3.x 上的做法。"
+      },
+      "translationTags": {
+        "zh-CN": [
+          "guide",
+          "archive"
+        ]
+      },
+      "status": "published",
+      "summary": "This collection is the frozen manual for Chronicle 3.x. It covers installation, site configuration, profile, collections, friends and…",
+      "image": "/branding/og-aurora.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "3.x Manual",
+            "path": "3.x Manual",
+            "slug": "3-x-manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3x-profile-config",
+      "title": "3.x Profile Configuration",
+      "date": "2026-08-04",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "archive"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "3.x 个人资料配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "3.x 的作者资料在 data/profile.yml：名字、简介、位置、链接和头像。"
+      },
+      "translationTags": {
+        "zh-CN": [
+          "guide",
+          "archive"
+        ]
+      },
+      "status": "published",
+      "summary": "3.x kept the author profile in data/profile.yml: name, bio, location, links and avatar.",
+      "image": "/branding/og-aurora.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "3.x Manual",
+            "path": "3.x Manual / Guides",
+            "slug": "3-x-manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3x-site-config",
+      "title": "3.x Site Configuration",
+      "date": "2026-08-03",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "archive"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "3.x 站点配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "3.x 的站点配置在 data/site.yml。大多数顶级区块在 4.0 看起来仍然熟悉，但页面和插件已经拆分。"
+      },
+      "translationTags": {
+        "zh-CN": [
+          "guide",
+          "archive"
+        ]
+      },
+      "status": "published",
+      "summary": "The 3.x site was configured through data/site.yml. Most top-level sections still look familiar in 4.0, but the page and plugin split…",
+      "image": "/branding/og-aurora.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "3.x Manual",
+            "path": "3.x Manual / Guides",
+            "slug": "3-x-manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "appearance-config",
+      "title": "Appearance Configuration",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "appearance"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "外观配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "data/site.yml 的 appearance 决定站点的视觉默认值：主题、强调色、字体、底色、性能模式和品牌图标。背景图片、视频和图层不在这里，单独放在 data/background/background.yml。"
+      },
+      "status": "published",
+      "summary": "appearance in data/site.yml controls the site's visual defaults: theme, accent, fonts, base colors, performance mode and branding icons.…",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual / Configuration",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c8n-config",
+      "title": "Collections Configuration",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "collections"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "staleTranslations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "合集配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "合集把零散文章组织成有顺序的系列。一个合集就是一棵由文章 id 和 group 组成的树；站点会生成 /collection/ 总览、/collection// 详情页，并在属于该合集的文章页上显示可选的导航面板。"
+      },
+      "status": "published",
+      "summary": "Collections turn loose posts into a guided series. A collection is a tree of post ids and groups; the site renders an overview at…",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual / Configuration",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "comments-config",
+      "title": "Comments Configuration",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "comments"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "评论配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "4.0 里评论是一个插件功能。它可以从磁盘读取静态 JSON 评论，也可以连接自托管的 Waline 服务；目前代码只支持这两种。"
+      },
+      "status": "published",
+      "summary": "Comments are a plugin feature in 4.0. The plugin can read a static JSON thread from disk or talk to a self-hosted Waline server; there is…",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual / Configuration",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "friend-config",
+      "title": "Friends Configuration",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "friends"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "友链配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "友链页由 friends 插件提供，地址是 //friends/。4.0 的卡片不再重复存名字、头像和简介，而是指向一个 profile，这些信息都从 profile 取。"
+      },
+      "status": "published",
+      "summary": "The friends page is a plugin-owned blogroll at //friends/. In 4.0 a card no longer duplicates a name, avatar and bio: it points at a…",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual / Configuration",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "date": "2026-08-02",
+      "updatedAt": "2026-11-25",
+      "tags": [
+        "guide",
+        "setup"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "快速开始"
+      },
+      "translationSummaries": {
+        "zh-CN": "欢迎使用 Chronicle —— 一套本地优先、以 Git 为后端的 Jamstack 博客系统。没有运行时服务器，没有 API，也没有数据库：内容以 YAML + Markdown 的形式存放在你的文件系统上，部署流程就是 git push → CI → CDN。"
+      },
+      "status": "published",
+      "summary": "Welcome to Chronicle — a local-first, git-backed Jamstack blog system. No runtime server, no API, no database: content lives as YAML +…",
+      "font": "sans",
+      "author": null,
+      "aiGenerated": false,
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "homepage-config",
+      "title": "Homepage Configuration",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "site"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "首页配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "首页配置写在 data/site.yml 的 homepage 下。这篇只讲布局模式、卡片、最近更新和页脚链接；站点基本信息与订阅见 站点配置，颜色、字体和背景见 外观配置。"
+      },
+      "status": "published",
+      "summary": "The homepage is configured inside homepage in data/site.yml. This article covers the layout modes, the card system, recent-update behavior…",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual / Configuration",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "markdown-showcase",
+      "title": "Markdown Showcase",
+      "date": "2026-08-03",
+      "updatedAt": "2026-11-25",
+      "tags": [
+        "markdown",
+        "demo"
+      ],
+      "featured": true,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "staleTranslations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "Markdown 语法展示"
+      },
+      "translationSummaries": {
+        "zh-CN": "Chronicle 使用 markdown-it 搭配一组精选插件来渲染 Markdown，再通过 DOMPurify 净化输出——内容在写入时由 Manager 清理，在读取时由 SSG 通过 set:html 注入，因此预览和发布页面始终一致。本文演示 Chronicle…"
+      },
+      "status": "published",
+      "summary": "Chronicle renders Markdown with markdown-it plus a curated set of plugins, then sanitizes the output with DOMPurify — content is cleaned at…",
+      "font": "sans",
+      "author": null,
+      "aiGenerated": false,
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Release Notes",
+            "path": "Release Notes",
+            "slug": "release-notes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "profile-config",
+      "title": "Profile Configuration",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "profile"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "个人资料配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "data/profile.yml 保存站点的身份信息。4.0 支持多个 profile，不只是一个作者：site profile 用来生成站点作者卡，友链卡片也可以引用项目或访客 profile。"
+      },
+      "status": "published",
+      "summary": "data/profile.yml is the site's identity file. In 4.0 it can hold multiple profiles, not just one author: the site profile drives the site…",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual / Configuration",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "site-config",
+      "title": "Site Configuration",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-29",
+      "tags": [
+        "guide",
+        "site"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "站点配置"
+      },
+      "translationSummaries": {
+        "zh-CN": "data/site.yml 管的是 Chronicle 4.0 的核心配置。4.0 不再把所有东西都堆在一个文件里：插件有自己的配置和内容，背景也单独存放。下面按实际文件位置讲清楚每项配置放在哪、彼此怎么配合。"
+      },
+      "status": "published",
+      "summary": "data/site.yml holds the core settings for a Chronicle 4.0 site. In 4.0 the file is no longer the only configuration file: plugins keep…",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "4.0 Manual",
+            "path": "4.0 Manual / Configuration",
+            "slug": "4-0-manual",
+            "primary": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "slides-demo",
+      "title": "Chronicle Presentation",
+      "date": "2026-08-04",
+      "updatedAt": "2026-11-25",
+      "tags": [
+        "slides",
+        "demo"
+      ],
+      "featured": true,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "Chronicle 演示文稿"
+      },
+      "translationSummaries": {
+        "zh-CN": "这套幻灯片就是一个 slides 文章——屏幕上的全部内容都来自一个 Markdown 文件。"
+      },
+      "status": "published",
+      "summary": "This deck is a slides post — everything on screen comes from one Markdown file.",
+      "author": null,
+      "aiGenerated": false,
+      "type": "slides"
+    },
+    {
+      "id": "welcome-to-chronicle",
+      "title": "Welcome to Chronicle",
+      "date": "2026-08-01",
+      "updatedAt": "2026-08-17T12:00:00.000Z",
+      "tags": [
+        "chronicle",
+        "welcome",
+        "jamstack"
+      ],
+      "featured": false,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "欢迎来到 Chronicle"
+      },
+      "translationSummaries": {
+        "zh-CN": "Chronicle 是一个本地优先、以 Git 为底层的 Jamstack 博客平台。没有服务器，没有数据库——只有 Markdown、YAML 和 Git。它的前端是一个轻量核心，功能则以插件形式注册。"
+      },
+      "status": "published",
+      "summary": "Chronicle is a local-first, git-backed Jamstack blogging platform. No server, no database — just Markdown, YAML, and Git. Its frontend is a lightweight core with pluggable features registered by plugins.",
+      "font": "sans",
+      "author": null,
+      "aiGenerated": false,
+      "type": "article"
+    },
+    {
+      "id": "whats-new-in-4-0",
+      "title": "What's New in Chronicle 4.0",
+      "date": "2026-11-25",
+      "updatedAt": "2026-11-25",
+      "tags": [
+        "release",
+        "guide"
+      ],
+      "featured": true,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "Chronicle 4.0 有什么新变化"
+      },
+      "translationSummaries": {
+        "zh-CN": "Chronicle 4.0（Next Tale）带来版本化内容模型、文章译文、独立合集页面，以及更简单的新站创建方式。"
+      },
+      "status": "published",
+      "summary": "Chronicle 4.0 (Next Tale) brings a versioned content model, per-post translations, per-collection pages and a simpler way to start a new site.",
+      "font": "sans",
+      "author": null,
+      "type": "article",
+      "extensions": {
+        "collections": [
+          {
+            "name": "Release Notes",
+            "path": "Release Notes",
+            "slug": "release-notes"
+          }
+        ]
       }
     }
-  },
-  "comments-config": {
-    "title": "Comments Configuration",
-    "date": "2026-08-14",
-    "tags": [
-      "comments",
-      "guide"
-    ],
-    "status": "published",
-    "summary": "data/site.yml controls how comments work on your Chronicle site. Chronicle is local-first with no runtime server, so comments are either read from static JSON…",
-    "font": "sans",
-    "author": "Eightyfor",
-    "authors": [
-      "Eightyfor"
-    ],
-    "aiGenerated": true,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide / Configuration"
-      }
-    }
-  },
-  "friend-config": {
-    "title": "Friends Management",
-    "date": "2026-08-07T07:41:27.554Z",
-    "tags": [
-      "friends",
-      "guide"
-    ],
-    "status": "published",
-    "summary": "data/friends.yml builds the /friends page — a blogroll of external links to people, projects, or communities you want to share with your readers. It's a single…",
-    "font": "sans",
-    "author": "Eightyfor",
-    "authors": [
-      "Eightyfor"
-    ],
-    "aiGenerated": true,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide / Configuration"
-      }
-    }
-  },
-  "getting-started": {
-    "title": "Getting Started",
-    "date": "2026-08-02",
-    "tags": [
-      "guide",
-      "setup"
-    ],
-    "status": "published",
-    "summary": "Welcome to Chronicle Aurora — a local-first, git-backed Jamstack blog system. No runtime server, no API, no database: content lives as YAML + Markdown on your…",
-    "font": "sans",
-    "author": null,
-    "aiGenerated": false,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide"
-      }
-    }
-  },
-  "markdown-showcase": {
-    "title": "Markdown Showcase",
-    "date": "2026-08-03",
-    "tags": [
-      "markdown",
-      "demo",
-      "featured"
-    ],
-    "status": "published",
-    "summary": "Chronicle renders Markdown with markdown-it plus a curated set of plugins, then sanitizes the output with DOMPurify — content is cleaned at write time in the…",
-    "font": "sans",
-    "author": null,
-    "aiGenerated": false,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide"
-      }
-    }
-  },
-  "profile-config": {
-    "title": "Profile Configuration",
-    "date": "2026-08-07T07:40:03.556Z",
-    "tags": [
-      "guide",
-      "profile"
-    ],
-    "status": "published",
-    "summary": "data/profile.yml defines who owns the site and how you appear to readers. It drives the profile card on the About page and in the sidebar, supplies the site…",
-    "font": "sans",
-    "author": "Eightyfor",
-    "authors": [
-      "Eightyfor"
-    ],
-    "aiGenerated": true,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide / Configuration"
-      }
-    }
-  },
-  "site-config": {
-    "title": "Site Configuration",
-    "date": "2026-08-07T07:39:14.750Z",
-    "tags": [
-      "guide",
-      "site"
-    ],
-    "status": "published",
-    "summary": "data/site.yml is the central control panel for your Chronicle site. Every global behavior — from the color of your links to which pages exist — is declared…",
-    "font": "sans",
-    "author": "Eightyfor",
-    "authors": [
-      "Eightyfor"
-    ],
-    "aiGenerated": true,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide / Configuration"
-      }
-    }
-  },
-  "slides-demo": {
-    "title": "Chronicle Presentation",
-    "date": "2026-08-04",
-    "tags": [
-      "slides",
-      "demo",
-      "featured"
-    ],
-    "status": "published",
-    "summary": "This deck is a slides post — everything on screen comes from one Markdown file.",
-    "author": null,
-    "aiGenerated": false,
-    "type": "slides",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide"
-      }
-    }
-  },
-  "welcome-to-chronicle": {
-    "title": "Welcome to Chronicle",
-    "date": "2026-08-01",
-    "tags": [
-      "chronicle",
-      "welcome",
-      "jamstack"
-    ],
-    "status": "published",
-    "summary": "Chronicle is a local-first, git-backed Jamstack blogging platform. No server, no database — just Markdown, YAML, and Git. Its frontend is a lightweight core with pluggable features registered by plugins.",
-    "font": "sans",
-    "author": null,
-    "aiGenerated": false,
-    "type": "article",
-    "extensions": {
-      "collections": {
-        "name": "Chronicle Guide",
-        "path": "Chronicle Guide"
-      }
-    }
-  }
+  ]
 }

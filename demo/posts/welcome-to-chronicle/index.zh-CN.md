@@ -1,10 +1,10 @@
 ---
 title: 欢迎来到 Chronicle
 summary: Chronicle 是一个本地优先、以 Git 为底层的 Jamstack 博客平台。没有服务器，没有数据库——只有 Markdown、YAML 和 Git。它的前端是一个轻量核心，功能则以插件形式注册。
-sourceHash: eff86744
+sourceHash: 06391b42
 ---
 
-欢迎来到 **Chronicle**——这是本地优先、以 Git 为底层的 Jamstack 博客系统 Chronicle 的 3.x 版本。本文是你的起点：它说明了 Chronicle 是什么、四层架构如何运作，以及本博客中的示例文章如何同时充当它的文档。
+欢迎来到 **Chronicle**——这是本地优先、以 Git 为底层的 Jamstack 博客系统 Chronicle 的 4.0 版本。本文是你的起点：它说明了 Chronicle 是什么、四层架构如何运作，以及本博客中的示例文章如何同时充当它的文档。
 
 ## 核心理念
 
@@ -38,7 +38,7 @@ Chronicle 的前端由**轻量核心 + 可插拔功能**构成。核心负责渲
 └──────────────────────────────────────────────────────────┘
 ```
 
-**本演示站点启用了全部插件**（搜索、评论、阅读体验、友链、合集、幻灯片），让你看到完整的功能集。在 `data/site.yml`（或 Manager 的插件页面）中关闭任意插件，它的页面、组件和样式就会从下一次构建中消失——其他一切不变。这正是这套架构的关键：核心保持小巧，每项功能都是可选的。
+**本演示站点启用了搜索、评论、阅读体验、友链、合集、杂志和幻灯片**（AI 增强关闭），让你看到完整的功能集。在 `data/site.yml`（或 Manager 的插件页面）中关闭任意插件，它的页面、组件和样式就会从下一次构建中消失——其他一切不变。这正是这套架构的关键：核心保持小巧，每项功能都是可选的。
 
 ## `data/` —— 唯一事实来源
 
@@ -58,8 +58,9 @@ data/
 ├── profile.yml            # 作者资料
 ├── friends.yml            # 友链页面（friends 插件）
 ├── collections.yml        # 合集（collections 插件）
-├── background/            # 站点背景图 + background.yml 元信息
+├── background/            # 站点背景媒体 + background.yml 图层栈
 ├── avatar/                # 作者头像
+├── pages/                 # About 与自定义页面（pages 集合）
 ├── posts/
 │   ├── index.json         # 文章索引（自动生成——切勿手动编辑）
 │   └── <id>/index.md      # 每篇文章一个目录：frontmatter + Markdown 正文
@@ -72,7 +73,7 @@ data/
 
 Chronicle 对媒体资源遵循“放进去就能用”的模式：与其在 YAML 中保存图片路径，不如让规范目录*本身*成为数据。
 
-- **`data/background/`** —— 把任意图片放到这里，它就会成为站点背景；只有一张图时使用该图，有多张图时随机选取。`background.yml` 保存元信息（mode、position、size、blur、overlays）。
+- **`data/background/`** —— 站点背景媒体。图片和视频会自动发现；`background.yml` 保存图层栈（image / video / HTML，上层在前）以及 mode、position、blur。添加图层即可组合纹理、FX 和遮罩。
 - **`data/avatar/`** —— 这里的任意图片就是作者头像。
 - **`data/posts/<id>/`** —— 一篇文章就是一个以 id（通常是可读的 slug）命名的目录，其中包含 `index.md` 以及该文章专用的附件。
 

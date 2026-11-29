@@ -14,7 +14,7 @@ Welcome to Chronicle — a local-first, git-backed Jamstack blog system. No runt
 
 ## Prerequisites
 
-- Node.js 22+
+- Node.js 22.12+
 - Git
 - A GitHub account (for deployment)
 
@@ -34,7 +34,7 @@ npm run dev:cms        # from the repo root — equivalent to cd packages/manage
 
 This starts the CMS on **http://localhost:5173** in your browser. There is no login or auth: the local machine is trusted, and the Manager reads and writes `data/` directly through the filesystem. Git (commit/push) and local builds are handled from inside the app.
 
-![Landing Page](image.png "CMS Landing Page in Dark Mode" =70%x)
+![Landing Page](image.png "CMS landing page" =70%x)
 
 ### Template development
 
@@ -82,7 +82,7 @@ All site configuration lives in `data/` as plain YAML:
 | `profile.yml` | Author profile — name, bio, location, links |
 | `collections.yml` | Post groupings, nestable into groups |
 | `friends.yml` | Friends page cards + global style |
-| `background/` | Site background image + `background.yml` meta |
+| `background/` | Site background media + `background.yml` layer stack |
 
 Hand-edit these files or use the CMS Settings panels — both work. Editor-only state (window size, git config, UI theme) lives separately in `.chronicle/workspace.json`.
 

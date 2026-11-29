@@ -1,6 +1,6 @@
 ---
 title: Markdown 语法展示
-sourceHash: 66a25f7b
+sourceHash: 6a5aa20c
 ---
 
 Chronicle 使用 **markdown-it** 搭配一组精选插件来渲染 Markdown，再通过 **DOMPurify** 净化输出——内容在写入时由 Manager 清理，在读取时由 SSG 通过 `set:html` 注入，因此预览和发布页面始终一致。本文演示 Chronicle 支持的所有语法，从标题、表格到 KaTeX、Mermaid 和可折叠区块。
@@ -85,7 +85,7 @@ Chronicle 使用 **markdown-it** 搭配一组精选插件来渲染 Markdown，�
 ### 任务列表
 
 - [x] 构建 CMS
-- [x] 发布 3.x
+- [x] 发布 4.0
 - [ ] 统治世界
 
 任务列表会渲染为可交互的复选框；复选框状态由 `[x]` / `[ ]` 标记控制。
@@ -105,10 +105,11 @@ Chronicle 使用 **markdown-it** 搭配一组精选插件来渲染 Markdown，�
 
 - 外部链接：[Chronicle](https://chr.eightyfor.top)
 - 内部文章：[欢迎来到 Chronicle](post://welcome-to-chronicle)
+- 内部页面：[手册](page://manual)
 - 共享资源：[meow.jpg](asset://meow.jpg)
 - Markdown 文档：[README](https://github.com/vanvanhasnophi/chronicle/blob/main/README.md)
 
-`post://<id>` 协议通过文章的 **id** 链接到另一篇文章——这个 id 也会出现在地址栏中，并作为 `posts/index.json` 的键。由于 id 永不改变，内部链接在文章重命名后依然有效。
+`post://<id>` 和 `page://<slug>` 协议都按 **id/slug** 链接，而不是写死语言路径。它们会解析成 `/{当前语言}/post/<id>` 和 `/{当前语言}/p/<slug>`。由于 id 永不改变，内部链接在重命名后依然有效。
 
 **链接和文件卡片是两回事。** 以可预览扩展名（`.pdf`、`.txt`、`.zip`、`.docx`、音频、视频……）结尾的 URL 会变成文件卡片。其他所有内容都保持为普通行内链接——包括 Markdown 文档，因此 `[English](README.md)` 始终是链接，绝不会变成卡片。
 
@@ -251,6 +252,28 @@ Markdown 由 markdown-it 转换为 HTML，然后由 DOMPurify 根据共享白名
 ---
 
 线的上方是一节，下方是另一节。
+
+## 名片
+
+一小段结构化 HTML 也能做成完整的组件。这张名片就是普通标签加上 Markdown 样式表：
+
+<div class="profile-card">
+  <div class="profile-card__header">
+    <div class="profile-card__avatar">
+      <img src="/assets/meow.jpg" alt="Eightyfor" width="72" height="72" sizes="72px" />
+    </div>
+    <div class="profile-card__identity">
+      <div class="profile-card__name">Eightyfor</div>
+      <div class="profile-card__role">本地优先博客作者</div>
+    </div>
+  </div>
+  <p class="profile-card__bio">写 Astro、本地数据，以及那些让博客真正属于你的小工具。</p>
+  <div class="profile-card__links">
+    <a class="profile-card__link" href="https://github.com/vanvanhasnophi/chronicle">GitHub</a>
+    <a class="profile-card__link" href="https://chr.eightyfor.top">网站</a>
+    <a class="profile-card__link" href="mailto:hello@example.com">邮件</a>
+  </div>
+</div>
 
 ## 本文背后的 `data/` 目录结构
 

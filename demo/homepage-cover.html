@@ -1,0 +1,48 @@
+<!-- Demo cover: default cover structure, with Quick Start / Manual / Markdown Showcase actions. -->
+<style>
+  .hero{ position:relative; left:15vw; top:-2vh; width:calc(100% - 15vw - 2rem); max-width:760px; box-sizing:border-box; }
+  .cover-title{ font-size:3.5rem; font-weight:600; font-variation-settings:"wght" 600; color:var(--app-text-pri); margin:0 0 1rem 0; line-height:1.1; white-space:normal; overflow-wrap:anywhere; }
+  .cover-subtitle{ font-size:1.15rem; color:var(--app-text-sec); margin:0 0 2.25rem 0; line-height:1.5; max-width:520px; white-space:normal; overflow-wrap:anywhere; }
+  .cover-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .cover-cta{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:8px; border:1px solid transparent; font-size:1rem; font-weight:500; line-height:1.2; text-decoration:none; cursor:pointer; transition:filter 0.2s, transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s; white-space:nowrap; }
+  .cover-cta svg{ width:18px; height:18px; flex:0 0 auto; }
+  .cover-cta--primary{ background:var(--accent-dark); color:#fff; }
+  .cover-cta--primary:hover{ filter:brightness(1.8); transform:scale(1.03); color:#000; }
+  .cover-cta--secondary{ background: var(--comp-bg-glass); border-color:var(--border-color); color:var(--app-text-pri); }
+  .cover-cta--secondary:hover{ border-color:var(--accent-dark); color:var(--accent-dark); }
+  .cover-cta__label--zh{ display:none; }
+  html[lang^="zh"] .cover-cta__label--en{ display:none; }
+  html[lang^="zh"] .cover-cta__label--zh{ display:inline; }
+  @media (max-width:760px){
+    .hero{ left:60px; width:calc(100% - 60px - 1.25rem); }
+    .cover-title{ font-size:2.2rem; }
+    .cover-subtitle{ font-size:1rem; margin-bottom:1.75rem; }
+    .cover-actions{ gap:10px; }
+    .cover-cta{ padding:11px 18px; font-size:0.95rem; }
+  }
+  @media (max-width:520px){
+    .cover-actions{ flex-direction:column; align-items:stretch; }
+    .cover-cta{ width:100%; }
+  }
+</style>
+<div class="hero">
+  <h1 class="cover-title">{{siteTitle}}</h1>
+  <p class="cover-subtitle">{{siteDescription}}</p>
+  <div class="cover-actions">
+    <a href="post/getting-started/" class="cover-cta cover-cta--primary">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <span class="cover-cta__label--en">Quick Start</span>
+      <span class="cover-cta__label--zh">快速开始</span>
+    </a>
+    <a href="p/manual/" class="cover-cta cover-cta--secondary">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7h8M8 11h8"/></svg>
+      <span class="cover-cta__label--en">Manual</span>
+      <span class="cover-cta__label--zh">手册</span>
+    </a>
+    <a href="post/markdown-showcase/" class="cover-cta cover-cta--secondary">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+      <span class="cover-cta__label--en">Markdown Showcase</span>
+      <span class="cover-cta__label--zh">Markdown 示例</span>
+    </a>
+  </div>
+</div>

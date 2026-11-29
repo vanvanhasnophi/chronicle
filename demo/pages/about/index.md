@@ -1,6 +1,9 @@
 ---
-kind: about
-status: published
+title: About
+lang: en
+type: article
+visibility: visible
+summary: Chronicle is a local-first, git-backed Jamstack blogging platform.
 ---
 
 ## About Chronicle

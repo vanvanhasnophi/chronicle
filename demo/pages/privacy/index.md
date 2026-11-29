@@ -1,8 +1,8 @@
 ---
 title: Privacy
-kind: legal
-status: published
-effectiveDate: 2026-11-25
+lang: en
+type: article
+visibility: visible
 updatedAt: 2026-11-25
 summary: How the Chronicle demo handles your data.
 ---
@@ -14,3 +14,4 @@ files. Comments, search and the CMS are optional plugins — disable them in
 
 Legal pages are drafts until you set `status: published`; once published they
 get a route at `/<locale>/legal/<id>/`, a sitemap entry and a footer link.
+

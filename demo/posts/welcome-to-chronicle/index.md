@@ -12,7 +12,7 @@ font: sans
 type: article
 ---
 
-Welcome to **Chronicle** — the 3.x release of Chronicle, a local-first, git-backed Jamstack blog system. This post is your starting point: it explains what Chronicle is, how the four-layer architecture works, and how the example posts in this blog double as its documentation.
+Welcome to **Chronicle** — the 4.0 release of Chronicle, a local-first, git-backed Jamstack blog system. This post is your starting point: it explains what Chronicle is, how the four-layer architecture works, and how the example posts in this blog double as its documentation.
 
 ## The Core Philosophy
 
@@ -46,7 +46,7 @@ Chronicle's frontend is built as a **lightweight core + pluggable features**. Th
 └──────────────────────────────────────────────────────────┘
 ```
 
-**This demo site ships with every plugin enabled** (search, comments, reading experience, friends, collections, slides) so you can see the full feature set. Flip any plugin off in `data/site.yml` (or the Manager's plugin page) and its pages, components, and styles leave the next build — nothing else changes. That is the point of the architecture: the core stays small, and every feature is optional.
+**This demo site ships with search, comments, reading experience, friends, collections, magazine and slides enabled** (AI enhancement is off) so you can see the full feature set. Flip any plugin off in `data/site.yml` (or the Manager's plugin page) and its pages, components, and styles leave the next build — nothing else changes. That is the point of the architecture: the core stays small, and every feature is optional.
 
 ## `data/` — The Single Source of Truth
 
@@ -66,8 +66,9 @@ data/
 ├── profile.yml            # Author profile
 ├── friends.yml            # Friends page (friends plugin)
 ├── collections.yml        # Collections (collections plugin)
-├── background/            # Site background image + background.yml meta
+├── background/            # Site background media + background.yml layer stack
 ├── avatar/                # Author avatar
+├── pages/                 # About + custom pages (pages collection)
 ├── posts/
 │   ├── index.json         # Post index (auto-generated — never hand-edit)
 │   └── <id>/index.md      # One directory per post: frontmatter + Markdown body
@@ -80,7 +81,7 @@ data/
 
 Chronicle follows a "put it there, it works" model for media: instead of storing image paths in YAML, the canonical directory *is* the data.
 
-- **`data/background/`** — drop any image here and it becomes the site background; the first image is used, multiple images are randomly picked. `background.yml` holds the meta (mode, position, size, blur, overlays).
+- **`data/background/`** — background media. Images and videos are auto-discovered; `background.yml` holds the layer stack (image / video / HTML, top-first) plus mode, position and blur. Add layers to compose textures, FX and overlays.
 - **`data/avatar/`** — any image here is the author avatar.
 - **`data/posts/<id>/`** — a post is a directory named by its id (normally a readable slug), containing `index.md` and any post-specific attachments.
 

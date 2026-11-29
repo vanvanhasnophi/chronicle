@@ -1,152 +1,93 @@
 ---
 title: Comments Configuration
 lang: en
-date: 2026-08-14
-updatedAt: 2026-08-17T12:00:00.000Z
-tags: comments, guide
+date: 2026-11-28
+updatedAt: 2026-11-29
+tags: guide, comments
 author: Eightyfor
-aiGenerated: true
 status: published
 font: sans
 ---
 
-`data/site.yml` controls how comments work on your Chronicle site. Chronicle is local-first with no runtime server, so comments are either read from static JSON files on disk at build time, or proxied to a self-hosted Waline backend over its headless REST API. This guide covers both paths and how to switch between them.
+Comments are a plugin feature in 4.0. The plugin can read a static JSON thread from disk or talk to a self-hosted Waline server; there is no other backend adapter in the current code.
+
+![Comments settings](settings.png "Manager → Settings → Plugins → Comments")
 
 ## Where the settings live
 
-Comments are a **plugin**. Settings live in the `comments` section of `site.yml`, with two levels of switch:
-
-| Key | Type | Role |
-| --- | --- | --- |
-| `comments.enabled` | boolean | Plugin master switch. `false` removes comments (and attitude buttons) from the build entirely. |
-| `comments.comments` | boolean | Comment section switch on post pages. `false` hides the comment section even while the plugin is on. |
-| `comments.backend` + friends | object | Backend selection + connection settings. Read only when `comments.comments` is `true`. |
-
-```yaml
-# data/site.yml
-comments:
-  enabled: true               # plugin master switch
-  comments: true              # comment section on post pages
-  backend: waline             # "" (static) or "waline"
-  walineServerUrl: https://waline-xxx.vercel.app
-```
-
-`comments.comments` is only meaningful when `comments.enabled` is on. If you just want to turn comments off everywhere, set `comments.enabled: false` (or `comments.comments: false` to keep the plugin but hide the section).
-
-## Choosing a backend
-
-`post.comments.backend` accepts two values:
-
-| Value | Behavior |
-| --- | --- |
-| `""` (empty) | **Static JSON.** Comments are read from `data/comments/{id}.json` at build time and rendered read-only. No submission form. |
-| `waline` | **Waline, headless.** Comments are fetched and submitted through a self-hosted Waline server's REST API, but rendered with Chronicle's own UI. |
-
-Both render the same comment list, avatar, and reply tree — only where the data comes from (and whether the submit form appears) differs.
-
-## Static comments (`backend: ""`)
-
-The default. Comments live as JSON files keyed by post id:
-
-```
+```text
 data/
-├── comments/            # approved, public
-│   └── hello-world.json
-└── comments-pending/    # awaiting review
-    └── hello-world.json
+  plugins/comments/config.yml     plugin switch + comment settings
+  comments/<post-id>.json         static comment threads
 ```
 
-The directory is the state: `comments-pending/` is the review queue, `comments/` is what ships. Each record is Staticman-compatible — `parent` for replies, `rootId` for the thread root, `hidden` for soft-removal, pre-sanitized HTML in `content`.
-
-This mode is **build-time and read-only**: the comment list is baked into the static HTML and there is no submission form, so visitors cannot post. Use static mode for read-only comment archives, or switch to Waline when you want visitors to write comments.
-
-## Waline (headless)
-
-Waline is a self-hosted comment backend (data store + API). Chronicle integrates it **headless** — it calls the Waline REST API directly and draws the list, form, reply box, and preview with its own markup and CSS. No third-party SDK or `<script>` is loaded, so the comment section keeps the site's design language.
-
-The adapter maps Waline's fields onto Chronicle's comment model:
-
-| Waline | Chronicle | Notes |
-| --- | --- | --- |
-| `objectId` | `id` | |
-| `nick` | `author` | |
-| `mail` | `email` | required on submit |
-| `link` | `website` | |
-| `comment` | `content` | server-rendered, sanitized HTML |
-| `time` / `insertedAt` | `date` | |
-| `pid` / `rid` | `parent` / `rootId` | |
-| `avatar` | `avatarUrl` | |
-| `sticky` | `pinned` | pinned (置顶) badge |
-| `addr` | `location` | geo address, never the raw IP |
-
-Waline's server renders markdown to HTML and sanitizes it with DOMPurify before storing it, so Chronicle renders the returned `content` directly — the same "sanitize at write, `set:html` at read" rule the rest of the project follows. Each post uses `/post/{id}` as its Waline path, so one comment thread is shared across all locales. The comment section hydrates only when scrolled into view (IntersectionObserver), then fetches live comments from the backend and replaces the static content.
-
-### Deploying the Waline server
-
-The server is the one thing you host yourself. The quickest route is Vercel + LeanCloud:
-
-1. Create a LeanCloud app and copy its **APP ID**, **APP Key**, and **Master Key** from **Settings → App Keys**.
-2. Deploy the Waline server to Vercel from the [`@waline/vercel`](https://www.npmjs.com/package/@waline/vercel) template.
-3. Set `LEAN_ID`, `LEAN_KEY`, and `LEAN_MASTER_KEY` as Vercel environment variables, then redeploy.
-4. The deployment URL (e.g. `https://waline-xxx.vercel.app`) is your `walineServerUrl`.
-
-After deploying, visit `https://<your-server>/ui` once — the first account to register becomes the administrator.
-
-### Configuring it
+A legacy site may still have a top-level `comments:` block in `data/site.yml`; it is read as a fallback. The Manager writes the plugin file:
 
 ```yaml
-# data/site.yml
-comments: true
-post:
-  comments:
-    backend: waline
-    walineServerUrl: https://waline-xxx.vercel.app
+# data/plugins/comments/config.yml
+enabled: true
+comments:
+  comments: true
+  backend: ''
+  walineServerUrl: ''
+  attitude: true
+  showGeoAddress: true
+  imageUploadEnabled: false
+  imageUploadEndpoint: ''
+  imageUploadToken: ''
 ```
 
-Set `walineServerUrl` to the server root — **do not append `/api/comment`**; the adapter builds that path itself. Configure it either here in `site.yml` or through **Manager → Settings → Post → Comments**, which writes the same file.
+`enabled` is the plugin switch. The nested `comments.comments` is the post-page switch; both must be on for comments to render.
 
-### Attitude, location, and images
+## Static JSON
 
-Three extra switches live under `post.comments` (all Waline-only, hidden when the backend is static):
+`backend: ''` reads `data/comments/<post-id>.json` at build time:
 
-- **`attitude`** (default `true`) — like/dislike bar for the post, rendered via the Waline reaction API.
-- **`showGeoAddress`** (default `true`) — shows the commenter's geo address (e.g. "中国 北京市") derived from IP. The raw IP is **never** displayed, and the field is omitted when unavailable.
-- **`imageUploadEnabled` / `imageUploadEndpoint` / `imageUploadToken`** (default off) — lets commenters attach images. Uploads go to an **external image host** you configure: the endpoint receives a multipart `file` and returns a JSON `url` field (lsky-pro style: `data.links.url`); the token, when set, is sent as `Authorization: Bearer <token>`.
+```json
+[
+  {
+    "id": "c1",
+    "name": "Reader",
+    "content": "<p>A comment.</p>",
+    "date": "2026-11-28T10:00:00.000Z"
+  }
+]
+```
+
+This mode is **read-only**: there is no submission form and no pending queue. It is useful for importing an existing thread, an archive, or a small set of curated comments. To accept new comments, use Waline.
+
+## Waline
+
+Set:
 
 ```yaml
-post:
-  comments:
-    backend: waline
-    walineServerUrl: https://waline-xxx.vercel.app
-    attitude: true
-    showGeoAddress: true
-    imageUploadEnabled: true
-    imageUploadEndpoint: https://img.example.com/api/upload
-    imageUploadToken: your-token
+comments:
+  backend: waline
+  walineServerUrl: https://comments.example.com
 ```
 
-### Moderation & pending review
+`walineServerUrl` is the server root — do not append `/api/comment`; the adapter adds the API path. Comments are fetched and submitted over Waline's headless REST API and rendered with Chronicle's own markup, so no Waline script or SDK is loaded.
 
-Comment moderation is **delegated entirely to the Waline admin dashboard** at `https://<your-server>/ui` — the first registered account is the administrator and approves, hides, or deletes comments there. The local Manager CMS has **no comment-management panel** in 3.x; `comments-pending/` exists only for the file-based (static JSON) flow.
+Each post uses `/post/<post-id>` as its Waline path, so all locales share one thread. The thread hydrates when it scrolls into view.
 
-Whether a new comment is published immediately or held for review is decided **by the Waline server**, through its `COMMENT_AUDIT` environment variable — not by Chronicle. The frontend only submits content; it never sends a status field.
+Waline-only switches:
 
-| Setting | Result |
-| --- | --- |
-| `COMMENT_AUDIT=true` (or `1`) | New comments default to **pending review** — hidden from the public list until approved in the Waline admin. |
-| unset / `false` / `0` | New comments are **approved** immediately and appear right away. |
+- `attitude` — like/dislike reactions.
+- `showGeoAddress` — show the commenter's derived location, never the raw IP.
+- `imageUploadEnabled` — allow images in comments.
+- `imageUploadEndpoint` / `imageUploadToken` — the image host used for uploads.
 
-Set it wherever your Waline server is hosted:
+## Moderation
 
-- **Vercel** → Project Settings → Environment Variables → add `COMMENT_AUDIT` = `true`, then redeploy.
-- **Docker** → `docker run ... -e COMMENT_AUDIT=true`.
-- **`.env`** → add a `COMMENT_AUDIT=true` line.
+Moderation belongs to Waline. Open `https://<your-server>/ui` and sign in with the administrator account to approve, hide or delete comments.
 
-No Chronicle-side change is needed either way: the public `GET /api/comment` endpoint only returns approved comments, so pending ones simply don't appear until you approve them.
+Whether a new comment is published immediately or held for review is controlled by the Waline server's `COMMENT_AUDIT` environment variable — not by Chronicle:
 
-## Notes
+- `COMMENT_AUDIT=true` — new comments wait for approval.
+- unset or `false` — new comments appear immediately.
 
-- **Changes need a rebuild.** This is a static site — editing `site.yml` only takes effect after `npx astro build` (or a Manager commit/push that triggers CI).
-- **Pagination.** The Waline list loads comments in pages of 20 and shows a "Load more" button; the comment count reflects all comments on the thread.
-- **Static and Waline are mutually exclusive.** One `post.comments.backend` value applies site-wide; there's no per-post override.
-- **Spam, email notification, and IP recording are server-side.** These are Waline server environment variables — Chronicle only owns presentation.
+Spam checks, email notifications and IP handling are also server-side Waline settings. The Manager has no comment-management panel.
+
+## Turning comments off
+
+Set the plugin's top-level `enabled: false` to remove comments from every post. Set `comments.comments: false` to keep the plugin installed but hide the block. The two switches are intentional: the first is installation-level, the second is page-level.

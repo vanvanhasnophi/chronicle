@@ -1,15 +1,48 @@
-# Chronicle — Site Background (images/videos are auto-discovered from this directory; metadata for rendering)
-mode: cover # Cover mode: cover / contain / fixed
-posX: 50 # Horizontal position (0-100)
-posY: 50 # Vertical position (0-100)
-size: 100 # Size (1-200)
-blur: 20 # Blur (0-100)
-overlayLightColor: '#fefbfb' # Light overlay color
-overlayLightOpacity: 75 # Light overlay opacity (0-100)
-overlayDarkColor: '#000000' # Dark overlay color
-overlayDarkOpacity: 80 # Dark overlay opacity (0-100)
-videoAutoplay: true # Video autoplay
-videoLoop: true # Video loop
-videoPlaybackRate: 1 # Video playback rate
-baseColorLight: '' # Light-mode base background color (empty = theme default)
-baseColorDark: '' # Dark-mode base background color (empty = theme default)
+# Chronicle — Site Background
+mode: cover
+posX: 50
+posY: 50
+size: 100
+blur: 0
+baseColorLight: ''
+baseColorDark: ''
+layers:
+  # Top-first: the first entry is the topmost layer.
+  # Light theme: dots texture + scan highlight.
+  - type: html
+    htmlType: texture
+    texture: dots
+    params:
+      color1: "#00000020"
+      density: 40
+      rotation: 0
+      scanColor: "#00000080"
+      angle: 180
+      speed: 8
+      width: 25
+    opacity: 50
+    scan: false
+    displayMode: light
+  # Dark theme: dots texture + scan highlight.
+  - type: html
+    htmlType: texture
+    texture: dots
+    params:
+      color1: "#ffffff20"
+      density: 40
+      rotation: 0
+      scanColor: "#ffffff80"
+      angle: 180
+      speed: 8
+      width: 25
+    opacity: 100
+    scan: false
+    displayMode: dark
+  # FX aurora, 30%, bottom layer, both themes. `texture` belongs to texture layers only.
+  - type: html
+    htmlType: fx
+    preset: aurora
+    opacity: 30
+    displayMode: both
+    params:
+      speed: 0.8181818182

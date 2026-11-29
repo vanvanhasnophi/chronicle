@@ -1,7 +1,7 @@
 ---
 title: Chronicle 4.0 有什么新变化
 summary: Chronicle 4.0（Next Tale）带来版本化内容模型、文章译文、独立合集页面，以及更简单的新站创建方式。
-sourceHash: 5e9a5d1d
+sourceHash: 238358d6
 ---
 
 Chronicle 4.0 的代号是 **Next Tale**。它延续 3.x 的承诺——`data/` 里的 Markdown + YAML、Astro 渲染、本地优先的 CMS——同时让内容模型变得显式、可翻译，也更容易开始使用。
@@ -21,7 +21,7 @@ data/posts/<id>.md         单文件形态（无附件）
 
 ## 页面：关于与法律条款
 
-`data/pages/<id>/index.md` 存放关于页与法律文档。法律页面渲染在 `/<locale>/legal/<id>/`，用 `effectiveDate` 显示生效日期；在 `status: published` 之前保持草稿（不生成路由、不进 sitemap）。页脚会自动链接已发布的法律页。
+`data/pages/<id>/index.md` 存放关于页与自定义页面。自定义页面渲染在 `/<locale>/p/<id>/`，用 `type: article | html` 区分类型；在 `visibility: visible` 之前保持隐藏（不生成路由、不进 sitemap）。页脚会自动链接可见页面。
 
 ## 译文放在原文旁边
 
@@ -42,6 +42,36 @@ data/posts/<id>.md         单文件形态（无附件）
 ## CMS 新增
 
 CMS 增加了 **Pages** 标签页（关于/法律内容）、合集编辑器的标志位、文章的多合集展示，以及带合集封面设置的 magazine 插件入口。内容索引升级到 `indexVersion: 2`，客户端可以看到每一条合集归属。
+
+## 背景工作台
+
+`data/background/background.yml` 现在是一个图层栈，顺序为**上层在前**：第一项绘制在最上面。图层可以是图片、视频或 HTML，其中 HTML 图层又分四种：
+
+- `fx` —— 预设光效（`aurora`、`gradient`、`mesh`、`noise`），可调颜色与速度。
+- `texture` —— 基于遮罩的纹理（`grain`、`dots`、`grid`、`scanlines`），可调 `density` 与 `rotation`；支持扫描的纹理可以叠加移动高光（`scan: true` 加上 `angle`、`speed`、`width`、`scanColor`）。
+- `overlay` —— 纯色或模糊遮罩（`overlayColor`、`overlayOpacity`、`overlayBlur`）。
+- `custom` —— 自定义 HTML。
+
+视频参数现在属于视频图层自身（`autoplay`、`loop`、`playbackRate`）。旧的顶层 `videoAutoplay` / `videoLoop` / `videoPlaybackRate` 已删除；主题级的 `overlayLight*` / `overlayDark*` 也已删除——需要压暗背景时请添加 `overlay` 图层，这样遮罩会明确出现在图层栈里。
+
+```yaml
+layers:
+  # 上层在前：这层纹理盖在极光之上
+  - type: html
+    htmlType: texture
+    texture: dots
+    params: { color1: "#ffffff20", density: 40, rotation: 0, scanColor: "#ffffff80", angle: 180, speed: 8, width: 25 }
+    opacity: 100
+    scan: true
+    displayMode: dark
+  - type: html
+    htmlType: fx
+    preset: aurora
+    opacity: 28
+    displayMode: both
+```
+
+CMS 的 **Background Studio** 可以编辑整个图层栈：实时预览、明暗主题预览、拖动排序（列表第一行在最上层）、逐图层检查器；新增图层会插入到最上面。极光预设本身也改成两张独立运动的薄片，周期略有差异，所以两条色带会交叉，而不是像一张图那样整体平移。
 
 ## 工具与性能
 

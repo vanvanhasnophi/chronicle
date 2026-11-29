@@ -10,11 +10,11 @@ homepage:
   homepageMode: split
   cardFlowMaxWidth: 1200
   cardColumns:
-    - width: 300
+    - width: 250
       cards:
         - type: intro
         - type: recent
-    - width: 200
+    - width: 150
       cards:
         - type: author
         - type: taxonomy

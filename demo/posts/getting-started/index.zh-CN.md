@@ -1,13 +1,13 @@
 ---
 title: 快速开始
-sourceHash: 05c2f797
+sourceHash: 6ba301ab
 ---
 
 欢迎使用 Chronicle —— 一套本地优先、以 Git 为后端的 Jamstack 博客系统。没有运行时服务器，没有 API，也没有数据库：内容以 YAML + Markdown 的形式存放在你的文件系统上，部署流程就是 `git push` → CI → CDN。
 
 ## 前置要求
 
-- Node.js 22+
+- Node.js 22.12+
 - Git
 - 一个 GitHub 账号（用于部署）
 
@@ -27,7 +27,7 @@ npm run dev:cms        # 在仓库根目录执行 —— 等价于 cd packages/m
 
 这会在浏览器中启动 CMS，地址是 **http://localhost:5173**。没有登录或身份验证：本机被视为可信，Manager 直接通过文件系统读写 `data/`。Git 操作（提交/推送）和本地构建都在应用内完成。
 
-![首页](image.png "深色模式下的 CMS 首页" =70%x)
+![首页](image.png "CMS 首页" =70%x)
 
 ### 模板开发
 
@@ -75,7 +75,7 @@ CMS 的 **Sync Now** 按钮在本地完成同样的事：`git add -A && git comm
 | `profile.yml` | 作者资料 —— 姓名、简介、所在地、链接 |
 | `collections.yml` | 文章合集，可嵌套为分组 |
 | `friends.yml` | 友链页卡片 + 全局样式 |
-| `background/` | 站点背景图 + `background.yml` 元数据 |
+| `background/` | 站点背景媒体 + `background.yml` 图层栈 |
 
 你可以手动编辑这些文件，也可以使用 CMS 的 Settings 面板 —— 两种方式都有效。仅编辑器使用的状态（窗口大小、Git 配置、界面主题）单独存放在 `.chronicle/workspace.json` 中。
 

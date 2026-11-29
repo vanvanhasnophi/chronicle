@@ -34,10 +34,10 @@ first. Run it with `--dry-run` to see the plan; running it twice is a no-op.
 
 ## Pages: about and legal
 
-`data/pages/<id>/index.md` holds the about page and legal documents. Legal pages
-render at `/<locale>/legal/<id>/`, use `effectiveDate` for the "effective from"
-line, and stay drafts (no route, no sitemap entry) until `status: published`.
-The footer links published legal pages automatically.
+`data/pages/<id>/index.md` holds the about page and custom pages. Custom pages
+render at `/<locale>/p/<id>/`, choose `type: article | html`, and stay hidden
+(no route, no sitemap entry) until `visibility: visible`. The footer links
+visible pages automatically.
 
 ## Translations beside the source
 
@@ -78,6 +78,46 @@ The CMS gained a **Pages** tab for about/legal content, collection flags in the
 collection editor, a multi-collection view on posts, and a magazine plugin entry
 with its collection-cover setting. The content index moved to `indexVersion: 2`
 so clients see every collection membership.
+
+## Background studio
+
+`data/background/background.yml` is now a layer stack, ordered **top-first**:
+the first entry paints above the rest. A layer is an image, a video, or an HTML
+layer, and HTML layers come in four kinds:
+
+- `fx` — a preset wash (`aurora`, `gradient`, `mesh`, `noise`) with its own colors and speed.
+- `texture` — a mask-based pattern (`grain`, `dots`, `grid`, `scanlines`) with `density` and `rotation`; scan-capable textures can add a moving highlight (`scan: true` plus `angle`, `speed`, `width`, `scanColor`).
+- `overlay` — a solid or blurred scrim (`overlayColor`, `overlayOpacity`, `overlayBlur`).
+- `custom` — raw HTML.
+
+Video options now live on the video layer itself (`autoplay`, `loop`,
+`playbackRate`). The old top-level `videoAutoplay` / `videoLoop` /
+`videoPlaybackRate` keys are gone, and so are the theme-wide `overlayLight*` /
+`overlayDark*` keys: add an `overlay` layer when you need to dim the background,
+so the scrim is visible in the stack.
+
+```yaml
+layers:
+  # top-first: this texture paints above the aurora
+  - type: html
+    htmlType: texture
+    texture: dots
+    params: { color1: "#ffffff20", density: 40, rotation: 0, scanColor: "#ffffff80", angle: 180, speed: 8, width: 25 }
+    opacity: 100
+    scan: true
+    displayMode: dark
+  - type: html
+    htmlType: fx
+    preset: aurora
+    opacity: 28
+    displayMode: both
+```
+
+The CMS **Background Studio** edits the stack with a live preview, a light/dark
+preview, drag-to-reorder (first row = top layer), and a per-layer inspector; new
+layers are inserted at the top. The aurora preset itself renders two
+independently animated sheets with slightly different periods, so the bands
+cross instead of sliding as one image.
 
 ## Tooling and performance
 
