@@ -38,11 +38,18 @@ layers:
     opacity: 100
     scan: false
     displayMode: dark
-  # FX aurora, 30%, bottom layer, both themes. `texture` belongs to texture layers only.
+  # FX aurora, one layer per theme: light 30%, dark 10%.
+  - type: html
+    htmlType: fx
+    preset: aurora
+    opacity: 30
+    displayMode: light
+    params:
+      speed: 0.8181818182
   - type: html
     htmlType: fx
     preset: aurora
     opacity: 10
-    displayMode: both
+    displayMode: dark
     params:
       speed: 0.8181818182
