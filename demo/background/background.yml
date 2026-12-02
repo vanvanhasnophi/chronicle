@@ -1,4 +1,4 @@
-# Chronicle — Site Background
+﻿# Chronicle 鈥?Site Background
 mode: cover
 posX: 50
 posY: 50
@@ -42,7 +42,7 @@ layers:
   - type: html
     htmlType: fx
     preset: aurora
-    opacity: 30
+    opacity: 10
     displayMode: both
     params:
       speed: 0.8181818182
