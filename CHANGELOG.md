@@ -8,6 +8,76 @@ Downstream repos: `npm run update` merges `upstream/main` into your branch and k
 
 ## [Unreleased]
 
+## [4.0.3] — 2026-12-08
+
+### Changed
+
+- **Collection cards** — the index cards have a fixed height (240 px on
+  desktop, 160 px on mobile) with the cover filling the whole card and the
+  title pinned to the bottom. The description is revealed on hover/focus and
+  stays visible on narrow screens; the title lifts by the description's real
+  line count instead of a hard-coded two-line offset, and the darkening
+  gradient is attached to the text block, so it grows and shrinks with it.
+  Cards without a cover use an accent wash instead of a reserved empty band.
+- **Nav density** — link gaps, horizontal padding and the search/settings
+  button sizes moved into `--nav-*` variables with two narrower breakpoints
+  (1180 px, 980 px), so the desktop bar tightens before the title and the links
+  collide. The collapsed (icon) state reads the same variables, so scrolling
+  no longer tightens only half of the bar.
+- **Collapse animation** — the label/icon swap is driven by a grid column
+  (`1fr` ↔ `0fr`) instead of `max-width: 12rem → 0`, which used to sit still
+  for two thirds of the transition and then snap. The collapsed padding became
+  a variable as well; on narrow spacing the width no longer dips and bounces
+  back.
+- **Settings menu** — colour mode and language are single rows now: colour mode
+  cycles through system → light → dark on tap, language opens an inline
+  submenu. The desktop popup went from seven rows to three; on mobile the panel
+  moves into the nav drawer (the top bar keeps search and menu only, with the
+  menu button to the right of search).
+- **Settings menu, hierarchy** — the panel shares the drawer's left edge and
+  row grid with the navigation links, but stays a step smaller and dimmer, with
+  a section label above it. The version and copyright lines were removed — the
+  site footer already renders both.
+- **About page** — no longer a hard-coded entry in the settings menu. It is an
+  ordinary page and reaches the navigation through `nav` / `navOrder` like any
+  other.
+- **Colour mode label** — "Follow System" / 「跟随系统」 is now "System" / 「系统」;
+  the row already reads "Colour Mode", so the value is a value, not a sentence.
+- **Preview modal** — every mode (image, text, audio/video, PDF, unsupported)
+  now shares one shell: the same header with title, download and close, and a
+  body that only swaps its content. Image preview used to be a second overlay
+  with a floating corner bar, so the two previewers looked unrelated. Text
+  preview in the site build had no panel either (the CMS wrapped it in
+  `.text-wrapper`, the site rendered a bare `<pre>` over the blurred backdrop);
+  it does now. The duplicated `.image-preview-*` rules — one set in the shared
+  sheet, one dead set in `MdParser.vue` — are gone.
+- **About page card** — the dedicated `about-page` profile card was retired and
+  its stylesheet (`about.css`, the `critical-about.css` mirror and the theme
+  manifest entry) is gone with it. `/about` is a redirect to `/{lang}/p/about/`,
+  which renders as an ordinary page.
+
+### Fixed
+
+- **Profile-card avatar** — the avatar inherits the generic image block, which
+  reserves a 2:1 placeholder, prints "Loading…" and blurs the image in until it
+  gets `.loaded`. Inside a fixed 72×72 frame that turned the avatar into a squat
+  2:1 strip that never filled its box in the CMS preview. The avatar scope now
+  cancels the placeholder aspect ratio and the load transition, so both renderers
+  fill the frame identically.
+- **Mobile collection descriptions** — the reveal was gated on hover capability
+  alone, so a desktop browser narrowed below 768 px kept the description
+  collapsed. Collapsing now also requires a viewport of at least 769 px.
+- **Plugin config vs content** — a `post.collectionNav` block that had once
+  leaked into `collections/content.yml` could never be removed: every save and
+  reset merged into the existing document, so the key survived forever. Saving,
+  resetting and `reset-site` now drop the top-level keys that belong to the
+  other file (`collections` from `config.yml`, everything else from
+  `content.yml`), which also stops the key from coming back.
+- **Markdown parity check** — 4.0.2 began marking the LCP image `loading="eager"`
+  plus `fetchpriority="high"` by its position on the page, which the CMS preview
+  cannot know. The parity check now compares structure and ignores those two
+  attributes (41/44 identical, 3 expected, 0 unexpected).
+
 ## [4.0.2] — 2026-12-05
 
 ### Changed
