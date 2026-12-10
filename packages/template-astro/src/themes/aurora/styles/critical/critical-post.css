@@ -102,7 +102,7 @@
 @media (max-width:768px) {
   .post-detail-container { padding:1rem 0.5rem; }
   .post-title { font-size:2rem; }
-  .post-meta { grid-template-columns:repeat(3,auto); }
+  .post-meta { grid-template-columns:repeat(3,auto); gap:0.75rem; }
   .meta-item:not(.warning) .meta-label { display:none; }
   .post-nav { margin-bottom:0.5rem; }
   .scroll-blank { height:80px; }
