@@ -15,6 +15,13 @@
 .post-header { margin-bottom:2rem; border-bottom:1px solid var(--border-color); padding-bottom:1.5rem; }
 .post-title { font-size:2.5rem; font-weight:700; line-height:1.2; margin:0 0 1rem 0; }
 
+/* Title tracking per font variant (mirrors post.css). Without it the title is
+   wider on first paint and wraps to a second line, then collapses when the
+   bundle lands — the most visible one of the deferred-CSS font jumps. */
+.font-sans .post-title { letter-spacing:-0.02em; }
+.font-serif .post-title { letter-spacing:0; }
+.font-mono .post-title { letter-spacing:0; }
+
 /* ── Metadata rows ── */
 .post-meta { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
 .meta-item { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.85rem;}
