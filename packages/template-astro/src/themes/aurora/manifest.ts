@@ -14,9 +14,6 @@ export const theme = {
     home: 'critical-home.css',
     post: 'critical-post.css',
     blogs: 'critical-blogs.css',
-    // 生成物：手写 critical 未镜像的盒属性（按三档视口生成），见文件头注释。
-    // 放在所有 critical 之后、未分层 —— 页面型 critical 之下不再有覆盖需求。
-    overrides: 'critical-overrides.css',
     // 模块页型（search/collection/friends）的 critical 随插件（plugins/<id>/styles/critical.css），
     // 不在主题 manifest——主题只管主板预设页型与全站首帧
   },
