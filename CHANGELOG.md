@@ -8,6 +8,51 @@ Downstream repos: `npm run update` merges `upstream/main` into your branch and k
 
 ## [Unreleased]
 
+### Added
+
+- **Build profiling** — `chronicle-gen build --profile` times every build phase
+  (content-model preflight, the Astro spawn, output sync) and every integration
+  and Vite lifecycle hook, prints an aligned table with percentages, and writes
+  `.chronicle/build-profile.json` for before/after comparison. Each post-process
+  hook prints one line as it finishes, so the previously opaque build tail is
+  now visible while it runs. Off by default: without the flag every helper is a
+  no-op and `withBuildProfile()` returns its input untouched, which keeps the
+  emitted site byte-identical.
+- **Phase progress** — builds now print `▸ 1/3 content-model preflight`,
+  `▸ 2/3 astro build`, `▸ 3/3 sync output` before each stage instead of a single
+  "Building in:" line.
+- **No-op short-circuit** — `chronicle-gen build` hashes `data/` and the
+  framework sources (path + size + mtime) and skips the build entirely when the
+  target is already up to date. Reports `{"skipped":true}` and finishes in
+  ~60 ms; `--force` rebuilds regardless. Files the build regenerates itself
+  (`posts/index.json`, `plugins/generated-*.ts`) are excluded from the hash.
+
+### Changed
+
+- **Asset sync runs once per build** — `chronicle-asset-pipeline`'s sync moved
+  from Vite's `closeBundle` (which fires once per Rollup environment) to a
+  dedicated `astro:build:done` integration. Measured before: 5 runs, 4.3 s;
+  after: 1 run, ~0.8 s. `CHRONICLE_ASSET_SYNC_EACH=1` restores the old path.
+- **Post-processing reads HTML once** — the eight HTML-rewriting integrations
+  share an in-memory store and persist it in one flush, instead of each hook
+  re-reading all 76 pages. `CHRONICLE_HTML_CACHE=0` restores direct disk I/O.
+- **Image encodes run with bounded concurrency** — the sequential sharp loop was
+  replaced by a 4-way pool (`CHRONICLE_IMAGE_CONCURRENCY`).
+- **base/global CSS consistency check** reads and parses `critical-base.css`
+  once per build instead of once per page, and no longer logs a line per page
+  (set `CHRONICLE_VERBOSE=1` to get them back).
+
+### Fixed
+
+- **`site.webmanifest` / favicons were overwritten** — the asset sync used to
+  run on the first `closeBundle`, before Astro copied `public/` into dist, so the
+  later copy replaced the generated manifest (LF → CRLF and stale icons in the
+  emitted file). It now runs at `astro:build:done`, after every environment.
+- **`chronicle-prune-orphan-css` deleted the `chr-*.css` bundles** once HTML
+  rewrites moved into memory: the pruner scanned the stale HTML on disk and
+  concluded the bundles were unreferenced. It now reads HTML from the same store.
+  Caught by the byte-for-byte output comparison.
+
 ## [4.0.3] — 2026-12-08
 
 ### Changed
