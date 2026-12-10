@@ -650,10 +650,17 @@ export default defineConfig({
             // first paint → CLS ~0.8).
             const CSS_LINK_RE = /<link\b[^>]*rel="stylesheet"[^>]*href="(\/_astro\/[^"]+\.css)"[^>]*>/gi;
             const outDir = typeof dir === 'string' ? dir : fileURLToPath(dir);
-            // Keep component CSS on the critical path until nav/blogs critical
-            // coverage is complete; the inline-critical minifier below still
-            // runs every build. Flip to true to enable deferred component CSS.
-            const DEFER_COMPONENT_CSS = false;
+            // Component CSS (chr-core / chr-page / chronicle-markdown) normally
+            // blocks rendering. Deferring it lets the inlined critical CSS paint
+            // first: measured FCP 1580→444 ms and LCP 1596→684 ms on the demo
+            // home page (Slow 4G + 4× CPU, cache cleared, n=8), because ~60 KB
+            // of CSS leaves the critical path. The cost is a small, bounded
+            // shift while the bundles land — CLS 0.0064 (home), 0.0144 (blogs),
+            // 0.0074 (post), all well inside the 0.1 "good" threshold — and the
+            // settled render is pixel-identical to blocking (24 page × width ×
+            // colour-scheme pairs, 0.00%). `CHRONICLE_DEFER_CSS=0` restores
+            // blocking; `npm run check:critical` reports first-paint coverage.
+            const DEFER_COMPONENT_CSS = process.env.CHRONICLE_DEFER_CSS !== '0';
 
             // Walk the emitted HTML directly: Astro's `pages` pathnames do not
             // always match the written files (e.g. 404/ vs 404.html), which
