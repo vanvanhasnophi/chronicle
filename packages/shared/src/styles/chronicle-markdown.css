@@ -350,6 +350,29 @@
 /* Rounded frame — needs `separate` borders: with `collapse`, the table's
    own 1px border is painted square over the radius (and the square cell
    borders merge into it).  Outer cell edges are dropped, inner grid stays. */
+/* ── Wide tables ──
+   Grow to the natural width inside a scroll container instead of squeezing
+   columns; cap at 1000px, keep narrow tables at 100%. The container always
+   reserves the horizontal scrollbar's height so content below does not shift
+   when a wide table starts to scroll. */
+.chr-md .table-scroll {
+  margin: 1.8rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+.chr-md .table-scroll > table {
+  width: max-content;
+  min-width: 100%;
+  max-width: 1000px;
+  margin: 0;
+}
+@media print {
+  .chr-md .table-scroll { overflow: visible; padding-bottom: 0; }
+  .chr-md .table-scroll > table { width: 100%; max-width: none; }
+}
+
 .chr-md table {
   width: 100%;
   border-collapse: separate;

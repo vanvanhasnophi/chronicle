@@ -96,6 +96,11 @@
 .chr-md ul, .chr-md ol { margin-top:0; margin-bottom:1.2rem; padding-left:2rem; }
 .chr-md li { margin:0.6rem 0; line-height:1.4; }
 .chr-md blockquote { margin:1.75rem 0; padding:0 1.15rem; border-left:2px solid var(--border-color); }
+/* Wide-table scroll container (mirrors chronicle-markdown.css). Box metrics
+   only: the wrapper margin, the reserved scrollbar height and the max width. */
+.chr-md .table-scroll { margin:1.8rem 0; overflow-x:auto; overflow-y:hidden; padding-bottom:8px; scrollbar-width:thin; }
+.chr-md .table-scroll > table { width:max-content; min-width:100%; max-width:1000px; margin:0; }
+
 .chr-md table { width:100%; border-collapse:separate; border-spacing:0; box-sizing:border-box; margin:1.8rem 0; border:1px solid var(--border-color); border-radius:0.5rem; overflow:hidden; }
 
 /* ── Mobile (≤768px) ── */
