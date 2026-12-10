@@ -34,15 +34,9 @@
   border-radius: 16px;
   box-sizing: border-box;
   overflow: hidden;
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
 }
 
-.friend-card:hover {
-  transform: translateY(-2px);
-}
+
 
 .friend-card--featured {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border-color));
@@ -95,8 +89,7 @@
 
 .friend-card__name-wrap {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
+  align-items:baseline; flex-wrap:wrap; column-gap:0.5rem; row-gap:0.15rem;
   min-width: 0;
 }
 
@@ -104,20 +97,14 @@
   margin: 0;
   font-size: 1.15rem;
   line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  overflow: hidden; overflow-wrap:anywhere; }
 
 .friend-card__domain {
   font-size: 0.78rem;
   letter-spacing: 0.01em;
   color: var(--comp-text-sec);
   opacity: 0.8;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  overflow: hidden; overflow-wrap:anywhere; }
 
 .friend-card__copy {
   display: flex;
@@ -176,8 +163,7 @@
 }
 
 .friend-card--left-sm .friend-card__name-wrap h3 {
-  font-size: 1rem;
-}
+  font-size: 1rem; overflow-wrap:anywhere; }
 
 .friend-card--left-sm .friend-card__intro {
   font-size: 0.85rem;
@@ -201,8 +187,7 @@
 }
 
 .friend-card--left-lg .friend-card__name-wrap h3 {
-  font-size: 1.35rem;
-}
+  font-size: 1.35rem; overflow-wrap:anywhere; }
 
 /* ── Variant: top-lg (cover on top) ── */
 .friend-card--top-lg {
@@ -223,8 +208,7 @@
 }
 
 .friend-card--top-lg .friend-card__name-wrap h3 {
-  font-size: 1.5rem;
-}
+  font-size: 1.5rem; overflow-wrap:anywhere; }
 
 .friend-card--top-lg .friend-card__intro {
   -webkit-line-clamp: 3;
@@ -268,8 +252,7 @@
   }
 
   .friend-card--left-lg .friend-card__name-wrap h3 {
-    font-size: 1.15rem;
-  }
+    font-size: 1.15rem; overflow-wrap:anywhere; }
 
   .friend-card--top-lg .friend-card__media {
     aspect-ratio: 16 / 10;

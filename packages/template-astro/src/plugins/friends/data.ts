@@ -49,6 +49,7 @@ function readFriends(dir?: string): { cards: unknown[]; globalStyle: string | nu
     } : card;
     return {
       ...resolved,
+      link: String(resolved?.link || resolved?.homeUrl || ''),
       avatar: resolveAssetUrl(String(resolved?.avatar || '')),
     };
   });

@@ -21,9 +21,9 @@
 .friend-card__media { position:relative; overflow:hidden; border-radius:12px; flex:0 0 auto; }
 .friend-card__media img { width:100%; height:100%; display:block; object-fit:cover; }
 .friend-card__body { display:flex; flex-direction:column; gap:0.5rem; min-width:0; min-height:0; }
-.friend-card__name-wrap { display:flex; align-items:baseline; gap:0.5rem; min-width:0; }
-.friend-card__name-wrap h3 { margin:0; font-size:1.15rem; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.friend-card__domain { font-size:0.78rem; letter-spacing:0.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.friend-card__name-wrap { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:0.5rem; row-gap:0.15rem; min-width:0; }
+.friend-card__name-wrap h3 { margin:0; font-size:1.15rem; line-height:1.3; overflow:hidden; overflow-wrap:anywhere; }
+.friend-card__domain { font-size:0.78rem; letter-spacing:0.01em; overflow:hidden; overflow-wrap:anywhere; }
 .friend-card__copy { display:flex; flex-direction:column; align-items:flex-start; gap:0.5rem; min-width:0; }
 .friend-card__intro {
   margin:0; font-size:0.92rem; line-height:1.55;
@@ -34,18 +34,18 @@
 /* ── Variants ── */
 .friend-card--left-sm { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0.85rem; padding:0.85rem; border-radius:14px; }
 .friend-card--left-sm .friend-card__media { width:84px; height:84px; border-radius:12px; }
-.friend-card--left-sm .friend-card__name-wrap h3 { font-size:1rem; }
+.friend-card--left-sm .friend-card__name-wrap h3 { font-size:1rem; overflow-wrap:anywhere; }
 .friend-card--left-sm .friend-card__intro { font-size:0.85rem; }
 
 .friend-card--left-lg { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:1.25rem; padding:1.25rem; }
 .friend-card--left-lg .friend-card__media { width:156px; height:156px; border-radius:14px; }
-.friend-card--left-lg .friend-card__name-wrap h3 { font-size:1.35rem; }
+.friend-card--left-lg .friend-card__name-wrap h3 { font-size:1.35rem; overflow-wrap:anywhere; }
 .friend-card--left-lg .friend-card__intro { -webkit-line-clamp:3; line-clamp:3; }
 
 .friend-card--top-lg { padding:0; gap:0; border-radius:18px; }
 .friend-card--top-lg .friend-card__media { width:100%; aspect-ratio:16 / 9; border-radius:18px 18px 0 0; }
 .friend-card--top-lg .friend-card__body { padding:1rem 1.15rem 1.15rem; gap:0.55rem; }
-.friend-card--top-lg .friend-card__name-wrap h3 { font-size:1.5rem; }
+.friend-card--top-lg .friend-card__name-wrap h3 { font-size:1.5rem; overflow-wrap:anywhere; }
 .friend-card--top-lg .friend-card__intro { -webkit-line-clamp:3; line-clamp:3; font-size:0.95rem; }
 
 /* ── Responsive (same breakpoints and order as friends.css) ── */
@@ -62,6 +62,6 @@
   .friends-list--top-lg { grid-template-columns:repeat(1, minmax(0,500px)); }
   .friend-card--left-lg { gap:1rem; padding:1rem; }
   .friend-card--left-lg .friend-card__media { width:96px; height:96px; }
-  .friend-card--left-lg .friend-card__name-wrap h3 { font-size:1.15rem; }
+  .friend-card--left-lg .friend-card__name-wrap h3 { font-size:1.15rem; overflow-wrap:anywhere; }
   .friend-card--top-lg .friend-card__media { aspect-ratio:16 / 10; }
 }
