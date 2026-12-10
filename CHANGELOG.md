@@ -8,6 +8,29 @@ Downstream repos: `npm run update` merges `upstream/main` into your branch and k
 
 ## [Unreleased]
 
+## [4.0.4] - 2026-12-11
+
+### Added
+
+- **Build profiling** (`--profile`): per-phase and per-hook timings, printed as a table and written to `.chronicle/build-profile.json`. Off by default; with the flag off the emitted site is byte-identical.
+- **No-op builds**: `chronicle-gen build` hashes `data/` plus framework sources and exits in ~40 ms when the target is up to date (`--force` overrides).
+- **Critical-CSS gate** (`npm run check:critical`): renders each page type with and without the async bundles and reports every above-the-fold box that moves; the acceptance test for deferred component CSS.
+- **Friends cards** redesigned: content-driven heights, clamped intros, 16 px radius, accent ring for featured cards, story link as a text link with an arrow, accent-tinted placeholder for missing avatars, and the friend's domain beside the name (wraps instead of truncating).
+
+### Changed
+
+- **Deferred component CSS** (`DEFER_COMPONENT_CSS`, `CHRONICLE_DEFER_CSS=0` restores blocking): `chr-core` / `chr-page` / `chronicle-markdown` leave the critical path. Demo home FCP 1572 → 464 ms, LCP 1572 → 672 ms (Slow 4G + 4× CPU, n=8); CLS 0.0064 / 0.0089 / 0.0033 and pixel-identical output across 24 page × width × colour-scheme pairs.
+- **Asset sync once per build** instead of once per Rollup environment (4.3 s → 0.83 s); shared HTML store for the rewriting hooks; bounded image concurrency.
+- **Wide tables** grow to their natural width (capped at 1000 px) inside a scroll container with reserved scrollbar space, instead of squeezing columns; cell font-size stays `0.9em`.
+- Friends settings read `globalStyle` first, with `friendsGlobalStyle` as the legacy fallback.
+
+### Fixed
+
+- Critical CSS now mirrors the metric-compatible fallback stack, `h1`/`h2` line-height, inline-code metrics, the mobile `post-meta` gap and the mobile nav rules; the first paint no longer re-flows when the bundles land.
+- `storyPostId`/legacy `homeUrl` cards open their site and show the domain chip.
+- `site.webmanifest` no longer overwritten by an early asset sync; `prune-orphan-css` no longer deletes every `chr-*` bundle.
+
+
 ### Added
 
 - **Build profiling** — `chronicle-gen build --profile` times every build phase
