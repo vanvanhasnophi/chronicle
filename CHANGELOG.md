@@ -8,6 +8,71 @@ Downstream repos: `npm run update` merges `upstream/main` into your branch and k
 
 ## [Unreleased]
 
+### Added
+
+- **Build profiling** — `chronicle-gen build --profile` times every build phase
+  (content-model preflight, the Astro spawn, output sync) and every integration
+  and Vite lifecycle hook, prints an aligned table with percentages, and writes
+  `.chronicle/build-profile.json` for before/after comparison. Each post-process
+  hook prints one line as it finishes, so the previously opaque build tail is
+  now visible while it runs. Off by default: without the flag every helper is a
+  no-op and `withBuildProfile()` returns its input untouched, which keeps the
+  emitted site byte-identical.
+- **Phase progress** — builds now print `▸ 1/3 content-model preflight`,
+  `▸ 2/3 astro build`, `▸ 3/3 sync output` before each stage instead of a single
+  "Building in:" line.
+- **Deferred component CSS** (`DEFER_COMPONENT_CSS`, on by default;
+  `CHRONICLE_DEFER_CSS=0` restores blocking). Component stylesheets
+  (`chr-core`, `chr-page`, `chronicle-markdown`) leave the critical path so the
+  inlined critical CSS paints first. Demo, Slow 4G + 4× CPU, cache cleared,
+  n=8, median: home FCP **1572 → 464 ms**, LCP **1572 → 672 ms**; blogs
+  1612 → 540 / 768; post 1748 → 536 / 916. The shift while the bundles land
+  stays inside the "good" bucket: CLS **0.0061** (home), 0.0089 (blogs),
+  0.0033 (post). Settled rendering is pixel-identical to blocking — 24
+  page × width × colour-scheme pairs (390/800/1000/1180/1200/1440, dark and
+  light), 0.00%.
+- **Heading and inline-code metrics in the critical set**: `h1`/`h2`
+  line-height (1.2 / 1.25) and the inline `<code>` padding/font-size now paint
+  with their final values instead of inheriting root's 1.5. Without them the
+  section titles and every paragraph containing inline code re-flowed when the
+  bundles landed (post CLS 0.0080 → **0.0033**, blogs 0.0144 → 0.0089).
+- **Critical-CSS gate** — `npm run check:critical` renders each page type
+  twice (with and without the `/_astro/*.css` bundles) and fails when any
+  above-the-fold element's box changes once the deferred CSS lands. It is the
+  acceptance test for enabling `DEFER_COMPONENT_CSS`; it currently fails and is
+  intentionally opt-in, not part of `npm test`.
+- **No-op short-circuit** — `chronicle-gen build` hashes `data/` and the
+  framework sources (path + size + mtime) and skips the build entirely when the
+  target is already up to date. Reports `{"skipped":true}` and finishes in
+  ~60 ms; `--force` rebuilds regardless. Files the build regenerates itself
+  (`posts/index.json`, `plugins/generated-*.ts`) are excluded from the hash.
+
+### Changed
+
+- **Asset sync runs once per build** — `chronicle-asset-pipeline`'s sync moved
+  from Vite's `closeBundle` (which fires once per Rollup environment) to a
+  dedicated `astro:build:done` integration. Measured before: 5 runs, 4.3 s;
+  after: 1 run, ~0.8 s. `CHRONICLE_ASSET_SYNC_EACH=1` restores the old path.
+- **Post-processing reads HTML once** — the eight HTML-rewriting integrations
+  share an in-memory store and persist it in one flush, instead of each hook
+  re-reading all 76 pages. `CHRONICLE_HTML_CACHE=0` restores direct disk I/O.
+- **Image encodes run with bounded concurrency** — the sequential sharp loop was
+  replaced by a 4-way pool (`CHRONICLE_IMAGE_CONCURRENCY`).
+- **base/global CSS consistency check** reads and parses `critical-base.css`
+  once per build instead of once per page, and no longer logs a line per page
+  (set `CHRONICLE_VERBOSE=1` to get them back).
+
+### Fixed
+
+- **`site.webmanifest` / favicons were overwritten** — the asset sync used to
+  run on the first `closeBundle`, before Astro copied `public/` into dist, so the
+  later copy replaced the generated manifest (LF → CRLF and stale icons in the
+  emitted file). It now runs at `astro:build:done`, after every environment.
+- **`chronicle-prune-orphan-css` deleted the `chr-*.css` bundles** once HTML
+  rewrites moved into memory: the pruner scanned the stale HTML on disk and
+  concluded the bundles were unreferenced. It now reads HTML from the same store.
+  Caught by the byte-for-byte output comparison.
+
 ## [4.0.3] — 2026-12-08
 
 ### Changed

@@ -167,3 +167,16 @@
 /* Mermaid renders client-side: reserve the block's height so the diagram
    replacing the empty container does not push the rest of the article down. */
 .chr-md .mermaid-container { min-height:240px; }
+
+
+/* ── Font-variant typography (mirrors chronicle-markdown.css §15) ──
+   The async markdown sheet sets line-height/letter-spacing per font variant;
+   without them the first paint uses 1.7 + normal spacing and every paragraph
+   re-wraps when the sheet lands. Values must stay identical to that file. */
+.font-sans .chr-md { line-height:1.6; letter-spacing:-0.01em; }
+.font-serif .chr-md { line-height:1.7; letter-spacing:0; }
+.font-mono .chr-md { line-height:1.5; letter-spacing:0; }
+
+/* Inline code metrics (mirrors chronicle-markdown.css §code): padding and
+   font-size change the line box, so they must exist before first paint. */
+.chr-md code:not(.code-chunk-container code):not(pre code){padding:0.2em 0.3em;font-size:0.9em;font-family:var(--app-font-stack-mono);vertical-align:baseline;color:color-mix(in srgb, var(--accent) 20%, var(--app-text-pri));}
