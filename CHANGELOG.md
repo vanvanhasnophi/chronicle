@@ -25,14 +25,17 @@ Downstream repos: `npm run update` merges `upstream/main` into your branch and k
   `CHRONICLE_DEFER_CSS=0` restores blocking). Component stylesheets
   (`chr-core`, `chr-page`, `chronicle-markdown`) leave the critical path so the
   inlined critical CSS paints first. Demo, Slow 4G + 4× CPU, cache cleared,
-  n=8, median: home FCP **1580 → 444 ms**, LCP **1596 → 684 ms**; blogs
-  1656 → 556 / 1704 → 768; post 1772 → 532 / 1780 → 964. The shift while the
-  bundles land stays inside the "good" bucket: CLS **0.0064** (home), 0.0144
-  (blogs), 0.0074 (post). The settled render is pixel-identical to blocking —
-  24 page × width × colour-scheme pairs (390/800/1000/1180/1200/1440, dark and
-  light), 0.00%. The metric-compatible fallback font stack in the critical
-  tokens is what keeps the swap from reflowing text; without it this measured
-  CLS 0.18.
+  n=8, median: home FCP **1572 → 464 ms**, LCP **1572 → 672 ms**; blogs
+  1612 → 540 / 768; post 1748 → 536 / 916. The shift while the bundles land
+  stays inside the "good" bucket: CLS **0.0061** (home), 0.0089 (blogs),
+  0.0033 (post). Settled rendering is pixel-identical to blocking — 24
+  page × width × colour-scheme pairs (390/800/1000/1180/1200/1440, dark and
+  light), 0.00%.
+- **Heading and inline-code metrics in the critical set**: `h1`/`h2`
+  line-height (1.2 / 1.25) and the inline `<code>` padding/font-size now paint
+  with their final values instead of inheriting root's 1.5. Without them the
+  section titles and every paragraph containing inline code re-flowed when the
+  bundles landed (post CLS 0.0080 → **0.0033**, blogs 0.0144 → 0.0089).
 - **Critical-CSS gate** — `npm run check:critical` renders each page type
   twice (with and without the `/_astro/*.css` bundles) and fails when any
   above-the-fold element's box changes once the deferred CSS lands. It is the
