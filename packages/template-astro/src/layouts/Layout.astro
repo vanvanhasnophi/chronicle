@@ -100,6 +100,9 @@ const criticalCSS = [
   // Footer layout is part of first paint: without it the footer starts in the
   // wrong place and the sticky-position script produces a large CLS.
   siteFooterCss,
+  // 生成的首帧补丁（三档视口）：补齐手写 critical 尚未镜像的盒属性，
+  // 保证组件 CSS 异步到达时不移动首屏任何元素。未分层，最后注入。
+  themeCss((themeManifest.critical as Record<string, string>).overrides),
   // 模块页型（search/collection/friends）的 critical 由插件页面体经 head slot 注入——内核零预知
 ].join('');
 

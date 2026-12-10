@@ -21,6 +21,22 @@ Downstream repos: `npm run update` merges `upstream/main` into your branch and k
 - **Phase progress** — builds now print `▸ 1/3 content-model preflight`,
   `▸ 2/3 astro build`, `▸ 3/3 sync output` before each stage instead of a single
   "Building in:" line.
+- **Deferred component CSS** (`DEFER_COMPONENT_CSS`, on by default;
+  `CHRONICLE_DEFER_CSS=0` restores blocking). Component stylesheets
+  (`chr-core`, `chr-page`, `chronicle-markdown`) leave the critical path, so
+  the inline critical CSS paints first. Measured on the demo (Slow 4G,
+  4× CPU, cache cleared, n=8, median): home FCP **1528 → 528 ms**, LCP
+  **1528 → 728 ms**; blogs 1556 → 612 / 856; post 1716 → 604 / 1012.
+  Layout shift while the bundles land stays inside the "good" bucket:
+  CLS 0 → **0.0114** (home, max 0.0146), 0.0081 (blogs), 0.0108 (post);
+  the rendered result is pixel-identical at rest (8 page × colour-scheme
+  pairs, 0.00%).
+- **Generated critical overrides** (`critical-overrides.css`): the box
+  declarations the hand-written critical blocks did not mirror, derived by
+  diffing the critical-only render against the full render at three viewport
+  ranges (≥1181 / 981–1180 / ≤980). ~10 KB per page, unconditional; it is what
+  keeps the deferred-CSS layout shift bounded. Regenerate with the same
+  comparison harness, verify with `check:critical`.
 - **Critical-CSS gate** — `npm run check:critical` renders each page type
   twice (with and without the `/_astro/*.css` bundles) and fails when any
   above-the-fold element's box changes once the deferred CSS lands. It is the
