@@ -21,6 +21,11 @@ Downstream repos: `npm run update` merges `upstream/main` into your branch and k
 - **Phase progress** — builds now print `▸ 1/3 content-model preflight`,
   `▸ 2/3 astro build`, `▸ 3/3 sync output` before each stage instead of a single
   "Building in:" line.
+- **Critical-CSS gate** — `npm run check:critical` renders each page type
+  twice (with and without the `/_astro/*.css` bundles) and fails when any
+  above-the-fold element's box changes once the deferred CSS lands. It is the
+  acceptance test for enabling `DEFER_COMPONENT_CSS`; it currently fails and is
+  intentionally opt-in, not part of `npm test`.
 - **No-op short-circuit** — `chronicle-gen build` hashes `data/` and the
   framework sources (path + size + mtime) and skips the build entirely when the
   target is already up to date. Reports `{"skipped":true}` and finishes in

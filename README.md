@@ -253,6 +253,7 @@ Every script in the root `package.json`, in one place — `npm run` lists the na
 | `npm run check:encoding` | Detect mojibake / broken encoding in sources and content |
 | `npm run check:markdown` | SSG vs CMS markdown renderer parity (43-case corpus) |
 | `npm run check:export` | Export packaging (ZIP layout, renaming, CRC) + print sanitisation |
+| `npm run check:critical` | Verifies the inlined critical CSS covers every above-the-fold box; needed before enabling deferred component CSS |
 | `npm run check:commands` | Fail when a `package.json` script is missing from this table |
 | `npm run verify:isolation` | Collections disabled → no page/layout/index/CSS residue |
 | `npm run verify:isolation:all` | Every optional plugin disabled → no residue |

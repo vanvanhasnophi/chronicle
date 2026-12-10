@@ -245,6 +245,7 @@ reset 命令在改过内容之后仍然有用（都支持 `--dry-run`，如 `npm
 | `npm run check:encoding` | 检测源码与内容里的乱码/编码损坏 |
 | `npm run check:markdown` | SSG 与 CMS 两套 markdown 渲染器对拍（43 条语料） |
 | `npm run check:export` | 导出打包（ZIP 结构、重命名、CRC）与打印剥离 |
+| `npm run check:critical` | 校验内联 critical CSS 是否覆盖首屏所有盒子；启用组件 CSS 延迟前必跑 |
 | `npm run check:commands` | 有脚本没写进这张表时报错 |
 | `npm run verify:isolation` | 关闭 collections 后无页面/布局/索引/CSS 残留 |
 | `npm run verify:isolation:all` | 关闭全部可选插件后无残留 |
