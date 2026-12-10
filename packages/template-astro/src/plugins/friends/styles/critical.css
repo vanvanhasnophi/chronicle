@@ -17,6 +17,7 @@
 .friend-card {
   display:flex; flex-direction:column; gap:0.9rem;
   width:100%; padding:1rem; border-radius:16px; box-sizing:border-box; overflow:hidden;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
 }
 .friend-card__media { position:relative; overflow:hidden; border-radius:12px; flex:0 0 auto; }
 .friend-card__media img { width:100%; height:100%; display:block; object-fit:cover; }

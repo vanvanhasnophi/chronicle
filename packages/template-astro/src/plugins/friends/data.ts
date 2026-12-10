@@ -53,7 +53,7 @@ function readFriends(dir?: string): { cards: unknown[]; globalStyle: string | nu
       avatar: resolveAssetUrl(String(resolved?.avatar || '')),
     };
   });
-  return { cards, globalStyle: raw.friendsGlobalStyle ?? null };
+  return { cards, globalStyle: raw.globalStyle ?? raw.friendsGlobalStyle ?? null };
 }
 
 function enrichSettings(settings: Record<string, any>): void {
