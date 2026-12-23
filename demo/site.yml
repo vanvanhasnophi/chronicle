@@ -5,9 +5,6 @@ homepage:
   homepageMode: split
   cardFlowMaxWidth: 1200
   cardColumns:
-    - fullWidth: true
-      cards:
-        - type: carousel
     - width: 250
       cards:
         - type: intro
