@@ -21,7 +21,7 @@ The Carousel is a built-in plugin, but it must be enabled before it can be used.
 1. In the CMS sidebar, open **Plugins**.
 2. Select **Carousel**.
 3. Enable the plugin with its enable switch and save.
-4. Configure it from **Plugins → Carousel**. The carousel settings—including source, slides, translations, playback, and layout—are managed on this plugin page, not in the site or appearance settings.
+4. After enabling, configure each carousel instance where it is used. The plugin page stores only plugin-wide behavior defaults in `config.yml`; it has no shared slides or `content.yml`. Use **Site → Home → Configure** for the cover deck, and each carousel card’s settings for card instances.
 
 When the plugin is disabled, its content and settings are read-only, and it is not available as a homepage cover source or card-flow card type. After enabling it, choose whether and where it appears on the homepage in **Site → Home**.
 
@@ -56,14 +56,13 @@ Compact covers use the 480w AVIF/WebP thumbnail with native lazy loading, async 
 
 ## Carousel configuration
 
-Open **Plugins → Carousel** in the CMS. Its settings are grouped into source and slides, playback behavior, and layout. They are stored in `data/plugins/carousel/config.yml`, while manual slide copy is stored in `data/plugins/carousel/content.yml`.
+The carousel is a data model, not a reusable content library. `data/plugins/carousel/config.yml` stores only the enable flag and behavior defaults. Slides and overrides belong to each placement: the cover deck uses `homepage.coverCarousel`, while each card uses its own `config` object.
 
-A representative configuration:
+Global defaults:
 
 ```yaml
 # data/plugins/carousel/config.yml
 enabled: true
-source: slides
 autoplay: true
 interval: 5200
 loop: true
@@ -73,6 +72,31 @@ showDots: true
 imageFit: cover
 ```
 
+An independently configured cover deck:
+
+```yaml
+homepage:
+  coverDeck: plugin:carousel
+  coverCarousel:
+    source: slides
+    slides:
+      - title: Experience Chronicle
+        link: /post/markdown-showcase/
+```
+
+A card instance:
+
+```yaml
+cards:
+  - type: carousel
+    config:
+      source: slides
+      interval: 8000
+      slides:
+        - title: Start exploring
+          link: /p/manual/
+```
+
 ### Choose the slide source
 
 - **Manual slides** (`source: slides`) use the ordered slide list from the Slides card editor.
@@ -80,7 +104,7 @@ imageFit: cover
 
 ### Edit a manual slide
 
-Open **Plugins → Carousel**, then add or edit a slide in the Slides list. Slide order is display order and can be changed by dragging.
+Open the settings of the carousel instance you want to edit—**Configure** in the Home cover-deck row, or the settings button on a carousel card—then add or edit a slide in its Slides list. Slide order is display order and can be changed by dragging.
 
 - `image` — optional. Omit it to use the built-in fallback artwork; set an empty string or `null` to render the slide without an image.
 - `alt` — alternative text for screen readers. It falls back to the title when omitted.

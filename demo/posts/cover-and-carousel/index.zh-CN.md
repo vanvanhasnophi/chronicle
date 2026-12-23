@@ -13,7 +13,7 @@ Carousel 是内置插件，但使用前需要先启用。
 1. 在 CMS 左侧进入 **插件**。
 2. 选择 **Carousel**。
 3. 打开 **启用此功能** 开关并保存。
-4. 后续从 **插件 → Carousel** 进入配置。轮播的来源、幻灯片、翻译、播放和布局设置都在这个插件页面中，不在站点或外观设置中。
+4. 启用后，在轮播实际使用的位置分别配置实例。「插件 → Carousel」只保存启用开关和全局行为默认值（`config.yml`），不再有共享幻灯片或 `content.yml`。封面轮播在 **Site → Home → 配置** 中编辑，每张轮播卡片在自己的设置中编辑。
 
 插件关闭时，其内容和设置会变为只读，也不会作为首页封面来源或卡片流类型出现。启用之后，再到 **Site → Home** 决定是否以及在哪里使用它。
 
@@ -48,14 +48,13 @@ compact 封面只使用 480w 的 AVIF/WebP 缩略图，并采用原生懒加载�
 
 ## 轮播配置
 
-在 CMS 中进入 **插件 → Carousel**。设置按轮播来源、幻灯片、播放行为和布局分组。主要参数保存在 `data/plugins/carousel/config.yml`，手动幻灯片文案保存在 `data/plugins/carousel/content.yml`。
+轮播是一个数据模型，不是可复用的内容库。`data/plugins/carousel/config.yml` 只保存启用开关与全局行为默认值；幻灯片和覆盖设置属于每个使用位置：封面轮播写入 `homepage.coverCarousel`，每张卡片写入自己的 `config` 对象。
 
-一组常用配置示例：
+全局默认值：
 
 ```yaml
 # data/plugins/carousel/config.yml
 enabled: true
-source: slides
 autoplay: true
 interval: 5200
 loop: true
@@ -65,6 +64,31 @@ showDots: true
 imageFit: cover
 ```
 
+独立配置的封面轮播：
+
+```yaml
+homepage:
+  coverDeck: plugin:carousel
+  coverCarousel:
+    source: slides
+    slides:
+      - title: 感受 Chronicle
+        link: /post/markdown-showcase/
+```
+
+独立配置的轮播卡片：
+
+```yaml
+cards:
+  - type: carousel
+    config:
+      source: slides
+      interval: 8000
+      slides:
+        - title: 开始探索
+          link: /p/manual/
+```
+
 ### 选择内容来源
 
 - **手动幻灯片**（`source: slides`）：读取有序的手动幻灯片列表。
@@ -72,7 +96,7 @@ imageFit: cover
 
 ### 编辑手动幻灯片
 
-进入 **插件 → Carousel**，在「幻灯片」列表中新增或编辑一张卡片。列表顺序就是展示顺序，可拖动调整。
+打开要编辑的轮播实例设置——首页封面轮播行中的「配置」，或某张轮播卡片的设置按钮——然后在其「幻灯片」列表中新增或编辑。列表顺序就是展示顺序，可拖动调整。
 
 - `image`：可选。省略时使用内置兜底封面；设为空字符串或 `null` 表示显式无图。
 - `alt`：供屏幕阅读器使用的替代文字；留空时回退到标题。

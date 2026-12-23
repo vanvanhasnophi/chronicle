@@ -18,6 +18,51 @@ homepage:
     aggregateDays: 7
     staleDays: 30
   coverDeck: plugin:carousel
+  coverCarousel:
+    source: slides
+    autoplay: true
+    interval: 5200
+    loop: true
+    pauseOnHover: true
+    showArrows: true
+    showDots: true
+    imageFit: cover
+    slides:
+      - alt: Emerald aurora ribbons over a deep night sky
+        title: Experience Chronicle
+        description: See how Markdown, typography and thoughtful details come together in the showcase article.
+        link: /post/markdown-showcase/
+        cta: View the showcase
+        i18n:
+          zh-CN:
+            alt: 深色夜空下的祖母绿极光光带
+            title: 感受Chronicle
+            description: 从 Markdown 排版到主题细节，在 Showcase 文章里看看 Chronicle 如何呈现内容。
+            cta: 查看 Showcase 文章
+      - image: asset://carousel-ember-dawn.png
+        alt: Warm ember dawn with soft rose and gold light
+        title: Start exploring
+        description: From installation and configuration to daily use, the 4.x Manual walks you through Chronicle step by step.
+        link: /p/manual/
+        cta: Open the manual
+        i18n:
+          zh-CN:
+            alt: 暖色余烬黎明，柔和玫瑰金与金色光晕
+            title: 开始探索
+            description: 从安装、配置到日常使用，4.x Manual 带你一步步了解并使用 Chronicle。
+            cta: 打开手册
+      - image: asset://carousel-violet-tide.png
+        alt: Violet and blue tide of light
+        title: Covers & Carousel
+        description: See how covers, card flow and carousels follow one rule—let the story come first.
+        link: /post/cover-and-carousel/
+        cta: Read the cover story
+        i18n:
+          zh-CN:
+            alt: 紫蓝色光潮
+            title: 封面与轮播相关
+            description: 看看封面、卡片流与轮播如何遵循同一条原则：让故事站到前面。
+            cta: 查看封面与轮播
 language:
   enabled:
     - zh-CN
