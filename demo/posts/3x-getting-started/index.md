@@ -34,4 +34,4 @@ The 4.0 migration moves the about page to `data/pages/about/` and adds a generic
 
 ### Before upgrading
 
-Read the [4.0 manual](../../p/manual/) for the current setup. The 3.x commands and paths above are preserved only for readers still on the 3.x line.
+Read the [4.x manual](../../p/manual/) for the current setup. The 3.x commands and paths above are preserved only for readers still on the 3.x line.

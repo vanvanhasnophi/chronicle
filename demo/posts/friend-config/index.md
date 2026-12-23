@@ -18,7 +18,7 @@ The friends page is a plugin-owned blogroll at `/<locale>/friends/`. In 4.0 a ca
 ```text
 data/
   profile.yml                       profiles (shared by author cards and friends)
-  plugins/friends/config.yml        enabled + friendsGlobalStyle
+  plugins/friends/config.yml        enabled + globalStyle
   plugins/friends/content.yml       cards
 ```
 
@@ -29,16 +29,21 @@ The config file holds behavior:
 ```yaml
 # data/plugins/friends/config.yml
 enabled: true
-friendsGlobalStyle: left-sm
+globalStyle: left-sm
 ```
 
-`friendsGlobalStyle` is one of:
+`globalStyle` is one of:
 
 | Style | Result |
 |---|---|
 | `left-sm` | Small avatar on the left, compact cards, more per row. |
 | `left-lg` | Large avatar on the left, fewer cards per row. |
 | `top-lg` | Large image on top, feature-style cards. |
+
+>[!NOTE]
+> `friendsGlobalStyle` is deprecated but still works. Use `globalStyle` instead.
+
+![Friends page in different globalStyle values](image.png "Different globalStyle values for the friends page" =x600)
 
 ## Cards
 
@@ -62,7 +67,7 @@ cards:
 | `visible` | Set to `false` to hide the card without deleting it. |
 | `storyPostId` | Optional post id to link as a related story. |
 
-The legacy fields `name`, `avatar` and `link` still exist as advanced fields for old data, but new cards should use `profile`.
+The legacy fields `name`, `avatar`, `link` and `homeUrl` still exist as advanced fields for old data, but new cards should use `profile`. `homeUrl` is accepted as an alias of `link`, so older card data keeps working.
 
 ## Profiles are the identity source
 

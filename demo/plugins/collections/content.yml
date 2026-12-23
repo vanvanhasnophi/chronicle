@@ -1,0 +1,79 @@
+collections:
+  - name: 4.x Manual
+    description: Task-oriented documentation for Chronicle 4.x — setup, configuration, collections and comments.
+    slug: 4-x-manual
+    cover: /branding/collection-4-0.png
+    i18n:
+      zh-CN:
+        name: 4.x 手册
+        description: 面向任务的 Chronicle 4.x 文档——安装、配置、合集与评论。
+    primary: true
+    appendMode: end
+    nodes:
+      - id: getting-started
+        type: post
+      - id: ""
+        type: group
+        title: Configuration
+        i18n:
+          zh-CN:
+            title: 配置
+        children:
+          - id: site-config
+            type: post
+          - id: homepage-config
+            type: post
+          - id: appearance-config
+            type: post
+          - id: profile-config
+            type: post
+          - id: c8n-config
+            type: post
+          - id: friend-config
+            type: post
+          - id: comments-config
+            type: post
+  - name: 3.x Manual
+    description: Archived documentation for Chronicle 3.x — kept for readers still on the 3.x line.
+    slug: 3-x-manual
+    cover: /branding/og-aurora.png
+    i18n:
+      zh-CN:
+        name: 3.x 手册
+        description: Chronicle 3.x 的归档文档——留给仍在使用 3.x 的读者。
+    nodes:
+      - id: 3x-manual
+        type: post
+      - id: ""
+        type: group
+        title: Guides
+        i18n:
+          zh-CN:
+            title: 指引
+        children:
+          - id: 3x-getting-started
+            type: post
+          - id: 3x-site-config
+            type: post
+          - id: 3x-profile-config
+            type: post
+          - id: 3x-collections
+            type: post
+          - id: 3x-friends
+            type: post
+          - id: 3x-comments
+            type: post
+  - name: Release Notes
+    description: What changed in each major version, and what to check when upgrading.
+    slug: release-notes
+    cover: /branding/collection-release-notes.jpg
+    i18n:
+      zh-CN:
+        name: 发布说明
+        description: 每个大版本的变化，以及升级时需要检查的内容。
+    completed: false
+    nodes:
+      - id: whats-new-in-4-0
+        type: post
+      - id: markdown-showcase
+        type: post

@@ -320,7 +320,7 @@
       "id": "appearance-config",
       "title": "Appearance Configuration",
       "date": "2026-11-28",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-20",
       "tags": [
         "guide",
         "appearance"
@@ -334,10 +334,10 @@
         "zh-CN": "外观配置"
       },
       "translationSummaries": {
-        "zh-CN": "data/site.yml 的 appearance 决定站点的视觉默认值：主题、强调色、字体、底色、性能模式和品牌图标。背景图片、视频和图层不在这里，单独放在 data/background/background.yml。"
+        "zh-CN": "data/site.yml 的 appearance 决定站点的视觉默认值：配色方案、强调色、字体、底色、性能模式和品牌图标。背景图片、视频和图层不在这里，单独放在 data/background/background.yml。"
       },
       "status": "published",
-      "summary": "appearance in data/site.yml controls the site's visual defaults: theme, accent, fonts, base colors, performance mode and branding icons.…",
+      "summary": "appearance in data/site.yml controls the site's visual defaults: color scheme, accent, fonts, base colors, performance mode and branding…",
       "font": "sans",
       "author": "Eightyfor",
       "authors": [
@@ -347,9 +347,9 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual / Configuration",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual / Configuration",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]
@@ -389,9 +389,9 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual / Configuration",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual / Configuration",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]
@@ -428,13 +428,44 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual / Configuration",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual / Configuration",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]
       }
+    },
+    {
+      "id": "cover-and-carousel",
+      "title": "Covers & Carousel: A Calm First Screen",
+      "date": "2026-12-22",
+      "updatedAt": "2026-12-23",
+      "tags": [
+        "guide",
+        "demo",
+        "carousel"
+      ],
+      "featured": true,
+      "lang": "en",
+      "translations": [
+        "zh-CN"
+      ],
+      "translationTitles": {
+        "zh-CN": "封面与轮播：克制而有层次的首屏"
+      },
+      "translationSummaries": {
+        "zh-CN": "文章封面与内置轮播插件的配置和使用指南：启用插件、编辑幻灯片与翻译、设置首页位置，以及交互、回退和交付约束。"
+      },
+      "status": "published",
+      "summary": "A practical guide to configuring article covers and the built-in Carousel plugin: enabling it, editing slides and translations, placement, interaction, fallback behavior, and delivery constraints.",
+      "cover": "asset://carousel-aurora-night.png",
+      "font": "sans",
+      "author": "Eightyfor",
+      "authors": [
+        "Eightyfor"
+      ],
+      "type": "article"
     },
     {
       "id": "friend-config",
@@ -467,9 +498,9 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual / Configuration",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual / Configuration",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]
@@ -504,9 +535,9 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]
@@ -543,9 +574,9 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual / Configuration",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual / Configuration",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]
@@ -555,7 +586,7 @@
       "id": "markdown-showcase",
       "title": "Markdown Showcase",
       "date": "2026-08-03",
-      "updatedAt": "2026-11-25",
+      "updatedAt": "2026-12-18",
       "tags": [
         "markdown",
         "demo"
@@ -563,9 +594,6 @@
       "featured": true,
       "lang": "en",
       "translations": [
-        "zh-CN"
-      ],
-      "staleTranslations": [
         "zh-CN"
       ],
       "translationTitles": {
@@ -621,9 +649,9 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual / Configuration",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual / Configuration",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]
@@ -633,7 +661,7 @@
       "id": "site-config",
       "title": "Site Configuration",
       "date": "2026-11-28",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-20",
       "tags": [
         "guide",
         "site"
@@ -660,9 +688,9 @@
       "extensions": {
         "collections": [
           {
-            "name": "4.0 Manual",
-            "path": "4.0 Manual / Configuration",
-            "slug": "4-0-manual",
+            "name": "4.x Manual",
+            "path": "4.x Manual / Configuration",
+            "slug": "4-x-manual",
             "primary": true
           }
         ]

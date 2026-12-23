@@ -1,0 +1,6 @@
+# Search plugin — enable flag at the top, settings under the plugin root.
+enabled: true
+search:
+  searchSuggestions: true
+  globalSearch: true
+  fullTextSearch: true

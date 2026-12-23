@@ -69,13 +69,13 @@ data/                    ← 唯一数据源
 `collections.yml` 定义站点树——文章可以嵌进分组，分组还能再嵌分组：
 
 ```yaml
-- name: Chronicle Guide
+- name: Chronicle 指南
   slug: chronicle-guide
   nodes:
     - id: welcome-to-chronicle   # 一篇文章
       type: post
     - type: group                # 一个分组
-      title: Deep Dives
+      title: 深度阅读
       children:
         - id: git-deployment
           type: post
@@ -118,7 +118,7 @@ accent-color: #e92
 ---
 # 第二页
 
-![alt](image.webp)
+![图片说明](image.webp)
 ```
 
 在 CMS 的 **slides 模式** 中编辑和预览：缩略图条、单页预览、`F` 全屏、导出 **PPTX**。

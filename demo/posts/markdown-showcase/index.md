@@ -2,7 +2,7 @@
 title: Markdown Showcase
 lang: en
 date: 2026-08-03
-updatedAt: 2026-11-25
+updatedAt: 2026-12-18
 tags: markdown, demo
 featured: true
 author: 
@@ -45,7 +45,7 @@ A quote is marked by a single 2px rail and secondary text — no box, no backgro
 
 ### Alerts
 
-Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` and it becomes a coloured callout with a title line. Text after the marker replaces the default title.
+Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` and it becomes a coloured callout with a type icon and a localized default title. Text after the marker replaces the default title.
 
 > [!NOTE]
 > Useful information that readers should know, even when skimming.
@@ -96,7 +96,7 @@ An alert can hold more than one block — only the first paragraph carries the m
 - [x] Ship 4.0
 - [ ] Achieve world domination
 
-Task lists render as interactive checkboxes; the box state is controlled by the `[x]` / `[ ]` marker.
+Task lists render as read-only checkboxes; the box state is controlled by the `[x]` / `[ ]` marker.
 
 ## Tables
 
@@ -145,42 +145,92 @@ When a card shares its line with text it shrinks to a compact inline pill — gr
 | `link:` | Link — opens in a new tab |
 | `mailto:` | Email |
 
-Prefixes win over the extension, so `document:waterfall.jpg` renders a Document card pointing at the image. Cards are clickable: audio and video play in place, PDFs and text open in the preview overlay.
+Prefixes win over the extension, so `document:waterfall.jpg` renders a Document card pointing at the image. Cards are clickable: audio and video play in place, PDFs and text open in the preview overlay (text previews keep syntax highlighting).
 
 ## Code Blocks
 
-Fenced code blocks take a language tag after the opening backticks. The rendered block shows the **language label and a line count** in its header bar, with syntax highlighting:
+Fenced code blocks take a language tag after the opening backticks. Each block is a code card with **no header or footer**: a floating toolbar with the **language label and a copy button** appears on hover, focus, or touch, and long blocks fold automatically. Blocks over 15 lines collapse to 10 lines with an **Expand** button, and blocks over 30 lines offer **View all**, which opens the highlighted source in the preview overlay.
 
-```typescript
-// TypeScript example
-interface Post {
-  slug: string
-  title: string
-  date: string
-  status: 'draft' | 'published'
-}
+The three blocks below show a short, a medium, and a long example:
 
-function getPublishedPosts(posts: Post[]): Post[] {
-  return posts.filter(p => p.status === 'published')
+```ts
+// Short: build a post URL for the current locale
+export function postUrl(locale: string, id: string): string {
+  const prefix = locale === 'en' ? '' : `/${locale}`
+  return `${prefix}/post/${encodeURIComponent(id)}`
 }
 ```
 
 ```python
-# Python example
-def fibonacci(n: int) -> list[int]:
-    a, b = 0, 1
-    result = []
-    for _ in range(n):
-        result.append(a)
-        a, b = b, a + b
-    return result
+# Medium: build a tag index from local Markdown posts
+from collections import defaultdict
+from pathlib import Path
+
+def read_tags(path: Path) -> list[str]:
+    raw = path.read_text(encoding="utf-8")
+    if not raw.startswith("---"):
+        return []
+    header = raw.split("---", 2)[1]
+    for line in header.splitlines():
+        if line.startswith("tags:"):
+            return [t.strip() for t in line[5:].split(",") if t.strip()]
+    return []
+
+def build_index(posts_dir: Path) -> dict[str, list[str]]:
+    index = defaultdict(list)
+    for post in sorted(posts_dir.glob("*/index.md")):
+        for tag in read_tags(post):
+            index[tag].append(post.parent.name)
+    return dict(index)
+```
+
+```ts
+// Long: rebuild the search index from local posts
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+
+interface IndexEntry {
+  id: string
+  title: string
+  tags: string[]
+  excerpt: string
+}
+
+function parseFrontmatter(raw: string): Record<string, string> {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!match) return {}
+  const meta: Record<string, string> = {}
+  for (const line of match[1].split(/\r?\n/)) {
+    const index = line.indexOf(":")
+    if (index === -1) continue
+    meta[line.slice(0, index).trim()] = line.slice(index + 1).trim()
+  }
+  return meta
+}
+export function buildSearchIndex(root: string): IndexEntry[] {
+  const postsDir = join(root, "posts")
+  const entries: IndexEntry[] = []
+  for (const id of readdirSync(postsDir)) {
+    const raw = readFileSync(join(postsDir, id, "index.md"), "utf8")
+    const meta = parseFrontmatter(raw)
+    if (meta.status !== "published") continue
+    const body = raw.replace(/^---[\s\S]*?---/, "").replace(/\s+/g, " ")
+    entries.push({
+      id,
+      title: meta.title ?? id,
+      tags: (meta.tags ?? "").split(",").map((tag) => tag.trim()).filter(Boolean),
+      excerpt: body.trim().slice(0, 160),
+    })
+  }
+  writeFileSync(join(postsDir, "index.json"), JSON.stringify(entries, null, 2))
+  return entries
+}
 ```
 
 Inline code — like `npm run build` or `data/posts/<id>/index.md` — uses backticks and keeps the surrounding text on the same line.
-
 ## Images
 
-Chronicle supports five ways to reference images, and every one of them passes through the image pipeline (lazy loading, placeholder, and a broken-image fallback). External URLs are fetched through the pipeline's proxy.
+Chronicle supports five ways to reference images, and every one of them passes through the image pipeline (lazy loading, placeholder, and a broken-image fallback). External URLs are fetched through the pipeline's proxy. Clicking a figure opens the preview overlay, where you can zoom with the wheel or a pinch and drag to pan.
 
 An image **alone on its line** is a figure: it gets a wrapper, a loading placeholder and an optional caption. An image that **shares its line with text** stays inline — no wrapper, no placeholder, natural size — so it behaves like a glyph in the sentence instead of breaking the paragraph.
 
@@ -242,7 +292,7 @@ graph LR
     Build --> Deploy[Deploy to CDN]
 ```
 
-Mermaid fences render as interactive SVG diagrams — flowcharts, sequence diagrams, Gantt charts, and more.
+Mermaid fences render as themed SVG diagrams — flowcharts, sequence diagrams, Gantt charts, and more. The diagram follows the current page colors, and its toolbar can switch between the diagram and the source or open the diagram in the image preview.
 
 ## Collapsible Sections
 

@@ -18,7 +18,7 @@ font: sans
 
 ```yaml
 name: Eightyfor
-bio: Author of the site.
+bio: 站点作者。
 location: GitHub
 links:
   - label: GitHub

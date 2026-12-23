@@ -2,29 +2,33 @@
 title: Appearance Configuration
 lang: en
 date: 2026-11-28
-updatedAt: 2026-11-29
+updatedAt: 2026-12-20
 tags: guide, appearance
 author: Eightyfor
 status: published
 font: sans
 ---
 
-`appearance` in `data/site.yml` controls the site's visual defaults: theme, accent, fonts, base colors, performance mode and branding icons. The background image, video and layer stack live in a separate file, `data/background/background.yml`.
+`appearance` in `data/site.yml` controls the site's visual defaults: color scheme, accent, fonts, base colors, performance mode and branding icons. The background image, video and layer stack live in a separate file, `data/background/background.yml`.
+
+> **Applies to 4.1.0 and later:** `appearance.theme` is now `appearance.colorScheme`, `appearance.locale` has been removed, and Appearance gained the `lockColorScheme` toggle. The old `theme` key is still read as a compatibility fallback.
 
 ![Appearance settings in the Manager](settings.png "Manager → Settings → Appearance")
 
-## Theme and accent
+## Color scheme and accent
 
 ```yaml
 appearance:
-  theme: follow
+  colorScheme: follow
+  lockColorScheme: false
   accent: '#10b981'
 ```
 
-- `theme` — `follow`, `light`, or `dark`. `follow` uses the reader's system preference.
+- `colorScheme` — `follow`, `light`, or `dark`. `follow` uses the reader's system preference.
+- `lockColorScheme` — when true, readers stay on `colorScheme`; the reader switch is hidden and stored preferences are ignored.
 - `accent` — accent color for links, buttons and highlights.
 
-The reader can still switch theme from the site UI; `theme` only sets the default.
+By default readers can switch. Turning on **Lock Color Scheme** in the Manager fixes the site to the selected default scheme. A light or dark lock also removes the unused color-mode CSS from the build; locking to `follow` keeps both schemes because the operating system still chooses. The setting lives in `data/site.yml` (`appearance.lockColorScheme`) and is editable from the Appearance page.
 
 ## Fonts
 
@@ -42,16 +46,16 @@ appearance:
 
 `font` selects the body family: `sans`, `serif`, or `mono`. `fontSources` is optional; when a `family` and `url` are set, Chronicle emits an `@font-face` rule and points the matching CSS variable at it. Without `fontSources`, the bundled font stack is used.
 
-## Locale and performance
+## Performance
 
 ```yaml
 appearance:
-  locale: follow
   defaultPerformanceMode: auto
 ```
 
-- `locale` — default interface language. The settings schema accepts `follow`, `en`, `zh-CN` and future codes; the shipped site routes are `en` and `zh`.
 - `defaultPerformanceMode` — `auto`, `full` or `reduced`. Readers can override it.
+
+Language selection is not `appearance.locale`. For 4.1, the language manager is on this same Appearance page and stores `language.singleLang` and the ordered `language.enabled` list in `data/site.yml`; the first enabled pack is the default. Available packs come from `packages/template-astro/src/locales/registry/` (built-in plus installed). Use the Plugins page to install a language pack from npm; this page links to it. See [Site Configuration](post://site-config).
 
 ## Base colors
 

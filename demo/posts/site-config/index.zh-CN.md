@@ -1,7 +1,7 @@
 ---
 title: 站点配置
 lang: zh-CN
-sourceHash: 2f264386
+sourceHash: 00fb2873
 ---
 
 `data/site.yml` 管的是 Chronicle 4.0 的**核心配置**。4.0 不再把所有东西都堆在一个文件里：插件有自己的配置和内容，背景也单独存放。下面按实际文件位置讲清楚每项配置放在哪、彼此怎么配合。
@@ -47,9 +47,32 @@ homepage:
 
 ## 首页与外观
 
-首页布局、页脚链接放在 [首页配置](post://homepage-config)；主题、字体、底色、品牌图标和背景图层放在 [外观配置](post://appearance-config)。
+首页布局、页脚链接放在 [首页配置](post://homepage-config)；配色方案、字体、底色、品牌图标和背景图层放在 [外观配置](post://appearance-config)。
 
 这些配置仍在同一个数据根里：首页和外观在 `data/site.yml`，背景在 `data/background/background.yml`。这篇只讲核心文件剩下的部分。
+
+## 语言包与配色锁定
+
+> **适用于 4.1.0 及以上版本。**
+
+语言包和配色锁定都由外观页管理，值保存在 `data/site.yml`：
+
+```yaml
+language:
+  singleLang: true
+  enabled:
+    - zh-CN
+    - en
+appearance:
+  lockColorScheme: false
+```
+
+- `language.singleLang`（默认 `true`）只在部署根目录构建第一个启用的语言：没有语言前缀、没有语言路由，也没有语言菜单。设为 `false` 后为每个启用的语言包构建一套带语言前缀的路由树。
+- `language.enabled` 是有序的启用语言包列表，**第一项是默认语言**。外观页的语言管理可在两栏之间拖动语言包，或使用箭头移动；已启用列表可拖动排序。
+- **配色锁定** 使用 `appearance.lockColorScheme`：为 true 时读者固定在 `appearance.colorScheme`，切换入口隐藏；锁定为浅色或深色时，构建会移除未启用的配色 CSS。`follow` 保留两套样式，由系统决定。
+- 可用语言包列在 `packages/template-astro/src/locales/registry/builtin.json`（内置）与 `registry/installed.json`（已安装）；每个语言包由一份 `src/locales/<code>.json` 词典组成。可在插件页从 npm 安装，或运行 `npx chronicle-gen language add <package>`，然后在外观页启用。
+
+语言管理在 4.1 中仍放在外观页，计划在下个大版本拆成独立页面。从 4.1.0 起，`appearance.locale` 不再使用；`appearance.theme` 改名为 `appearance.colorScheme`（旧键仍作为兼容回退读取）。见[外观配置](post://appearance-config)。
 
 ## RSS 与统计
 

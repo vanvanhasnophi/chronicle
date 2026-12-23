@@ -6,7 +6,7 @@ sourceHash: 0d180b7a
 
 首页配置写在 `data/site.yml` 的 `homepage` 下。这篇只讲布局模式、卡片、最近更新和页脚链接；站点基本信息与订阅见 [站点配置](post://site-config)，颜色、字体和背景见 [外观配置](post://appearance-config)。
 
-![Manager 中的首页设置](settings.png "Manager → Settings → Site")
+![Manager 中的首页设置](settings.png "Manager → 设置 → 站点")
 
 ## 布局模式
 
@@ -73,10 +73,10 @@ homepage:
 homepage:
   footer:
     links:
-      - label: About
+      - label: 关于
         target: page
         value: about
-      - label: Privacy
+      - label: 隐私
         target: page
         value: privacy
       - label: GitHub

@@ -1,0 +1,3 @@
+# `globalStyle` picks the card layout (left-sm / left-lg / top-lg); `cards` is the sortable list.
+enabled: true
+globalStyle: left-sm

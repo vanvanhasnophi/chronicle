@@ -77,3 +77,8 @@ tags:
     aliases:
       - locale: zh-CN
         name: 归档
+  - name: carousel
+    description: Homepage cover deck, card carousel and recent-activity rotation.
+    aliases:
+      - locale: zh-CN
+        name: 轮播

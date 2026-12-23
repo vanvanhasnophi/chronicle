@@ -1,0 +1,11 @@
+# Comments plugin — enable flag at the top, settings under the plugin root.
+enabled: true
+comments:
+  comments: true
+  backend: ''
+  walineServerUrl: ''
+  attitude: true
+  showGeoAddress: true
+  imageUploadEnabled: false
+  imageUploadEndpoint: ''
+  imageUploadToken: ''

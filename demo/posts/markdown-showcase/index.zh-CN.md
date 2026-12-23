@@ -1,6 +1,6 @@
 ---
 title: Markdown 语法展示
-sourceHash: 6a5aa20c
+sourceHash: 4ddc04b5
 ---
 
 Chronicle 使用 **markdown-it** 搭配一组精选插件来渲染 Markdown，再通过 **DOMPurify** 净化输出——内容在写入时由 Manager 清理，在读取时由 SSG 通过 `set:html` 注入，因此预览和发布页面始终一致。本文演示 Chronicle 支持的所有语法，从标题、表格到 KaTeX、Mermaid 和可折叠区块。
@@ -37,7 +37,7 @@ Chronicle 使用 **markdown-it** 搭配一组精选插件来渲染 Markdown，�
 
 ### 提示框
 
-在引用开头写上 `[!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]` 或 `[!CAUTION]`，它就会变成一个带标题行的彩色提示框。标记后面的文本会替换默认标题。
+在引用开头写上 `[!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]` 或 `[!CAUTION]`，它就会变成一个带类型图标和本地化默认标题的彩色提示框。标记后面的文本会替换默认标题。
 
 > [!NOTE]
 > 读者即使快速浏览也应了解的有用信息。
@@ -88,7 +88,7 @@ Chronicle 使用 **markdown-it** 搭配一组精选插件来渲染 Markdown，�
 - [x] 发布 4.0
 - [ ] 统治世界
 
-任务列表会渲染为可交互的复选框；复选框状态由 `[x]` / `[ ]` 标记控制。
+任务列表会渲染为只读复选框；复选框状态由 `[x]` / `[ ]` 标记控制。
 
 ## 表格
 
@@ -137,42 +137,92 @@ Chronicle 使用 **markdown-it** 搭配一组精选插件来渲染 Markdown，�
 | `link:` | 链接——在新标签页中打开 |
 | `mailto:` | 电子邮件 |
 
-前缀优先于扩展名，因此 `document:waterfall.jpg` 会渲染成指向该图片的文档卡片。卡片可以点击：音频和视频原地播放，PDF 和文本则在预览浮层中打开。
+前缀优先于扩展名，因此 `document:waterfall.jpg` 会渲染成指向该图片的文档卡片。卡片可以点击：音频和视频原地播放，PDF 和文本则在预览浮层中打开（文本预览保留语法高亮）。
 
 ## 代码块
 
-围栏代码块可以在开头的反引号后添加语言标签。渲染后的代码块会在标题栏中显示**语言标签和行数**，并带有语法高亮：
+围栏代码块可以在开头的反引号后添加语言标签。每个代码块都是一张代码卡片，**没有标题栏或页脚**：悬停、聚焦或触摸时会出现带**语言标签和复制按钮**的浮动工具栏，长代码块会自动折叠。超过 15 行的代码块会折叠为 10 行并显示**展开**按钮，超过 30 行的代码块会显示**查看全部**，点击后在预览浮层中打开带高亮的源码。
 
-```typescript
-// TypeScript example
-interface Post {
-  slug: string
-  title: string
-  date: string
-  status: 'draft' | 'published'
-}
+下面三个代码块分别展示短、中、长三种长度：
 
-function getPublishedPosts(posts: Post[]): Post[] {
-  return posts.filter(p => p.status === 'published')
+```ts
+// Short: build a post URL for the current locale
+export function postUrl(locale: string, id: string): string {
+  const prefix = locale === 'en' ? '' : `/${locale}`
+  return `${prefix}/post/${encodeURIComponent(id)}`
 }
 ```
 
 ```python
-# Python example
-def fibonacci(n: int) -> list[int]:
-    a, b = 0, 1
-    result = []
-    for _ in range(n):
-        result.append(a)
-        a, b = b, a + b
-    return result
+# Medium: build a tag index from local Markdown posts
+from collections import defaultdict
+from pathlib import Path
+
+def read_tags(path: Path) -> list[str]:
+    raw = path.read_text(encoding="utf-8")
+    if not raw.startswith("---"):
+        return []
+    header = raw.split("---", 2)[1]
+    for line in header.splitlines():
+        if line.startswith("tags:"):
+            return [t.strip() for t in line[5:].split(",") if t.strip()]
+    return []
+
+def build_index(posts_dir: Path) -> dict[str, list[str]]:
+    index = defaultdict(list)
+    for post in sorted(posts_dir.glob("*/index.md")):
+        for tag in read_tags(post):
+            index[tag].append(post.parent.name)
+    return dict(index)
+```
+
+```ts
+// Long: rebuild the search index from local posts
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+
+interface IndexEntry {
+  id: string
+  title: string
+  tags: string[]
+  excerpt: string
+}
+
+function parseFrontmatter(raw: string): Record<string, string> {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!match) return {}
+  const meta: Record<string, string> = {}
+  for (const line of match[1].split(/\r?\n/)) {
+    const index = line.indexOf(":")
+    if (index === -1) continue
+    meta[line.slice(0, index).trim()] = line.slice(index + 1).trim()
+  }
+  return meta
+}
+export function buildSearchIndex(root: string): IndexEntry[] {
+  const postsDir = join(root, "posts")
+  const entries: IndexEntry[] = []
+  for (const id of readdirSync(postsDir)) {
+    const raw = readFileSync(join(postsDir, id, "index.md"), "utf8")
+    const meta = parseFrontmatter(raw)
+    if (meta.status !== "published") continue
+    const body = raw.replace(/^---[\s\S]*?---/, "").replace(/\s+/g, " ")
+    entries.push({
+      id,
+      title: meta.title ?? id,
+      tags: (meta.tags ?? "").split(",").map((tag) => tag.trim()).filter(Boolean),
+      excerpt: body.trim().slice(0, 160),
+    })
+  }
+  writeFileSync(join(postsDir, "index.json"), JSON.stringify(entries, null, 2))
+  return entries
+}
 ```
 
 行内代码——例如 `npm run build` 或 `data/posts/<id>/index.md`——使用反引号包裹，并与周围的文本保持在同一行。
-
 ## 图片
 
-Chronicle 支持五种引用图片的方式，每一种都会经过图片处理流程（懒加载、占位符和图片加载失败时的回退）。外部 URL 会通过该流程的代理获取。
+Chronicle 支持五种引用图片的方式，每一种都会经过图片处理流程（懒加载、占位符和图片加载失败时的回退）。外部 URL 会通过该流程的代理获取。点击插图会打开预览浮层，可用滚轮或双指缩放并拖动平移。
 
 **单独占据一行**的图片会作为插图：它会获得一个外层容器、加载占位符和一个可选说明文字。**与文本同处一行**的图片则保持行内形式——没有外层容器，没有占位符，保持自然尺寸——因此它就像句子中的一个字形，而不会打断段落。
 
@@ -234,7 +284,7 @@ graph LR
     Build --> Deploy[Deploy to CDN]
 ```
 
-Mermaid 围栏代码块会渲染为可交互的 SVG 图表——流程图、时序图、甘特图等。
+Mermaid 围栏代码块会渲染为跟随当前配色的 SVG 图表——流程图、时序图、甘特图等。工具栏可以在图表和源码之间切换，并可在图片预览中打开图表。
 
 ## 可折叠区块
 

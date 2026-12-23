@@ -60,7 +60,7 @@ data/
 ├── collections.yml        # 合集（collections 插件）
 ├── background/            # 站点背景媒体 + background.yml 图层栈
 ├── avatar/                # 作者头像
-├── pages/                 # About 与自定义页面（pages 集合）
+├── pages/                 # 关于页与自定义页面（pages 集合）
 ├── posts/
 │   ├── index.json         # 文章索引（自动生成——切勿手动编辑）
 │   └── <id>/index.md      # 每篇文章一个目录：frontmatter + Markdown 正文

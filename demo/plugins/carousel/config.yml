@@ -1,0 +1,9 @@
+enabled: true
+source: slides
+autoplay: true
+interval: 5200
+loop: true
+pauseOnHover: true
+showArrows: true
+showDots: true
+imageFit: cover

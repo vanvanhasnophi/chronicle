@@ -1,7 +1,7 @@
 ---
 title: 合集配置
 lang: zh-CN
-sourceHash: 02691139
+sourceHash: 6dfb3121
 ---
 
 合集把零散文章组织成有顺序的系列。一个合集就是一棵由文章 id 和 group 组成的树；站点会生成 `/collection/` 总览、`/collection/<slug>/` 详情页，并在属于该合集的文章页上显示可选的导航面板。
@@ -37,17 +37,17 @@ post:
 
 ```yaml
 collections:
-  - name: 4.0 Manual
-    slug: 4-0-manual
-    description: Task-oriented documentation for Chronicle 4.0.
+  - name: 4.x Manual
+    slug: 4-x-manual
+    description: Task-oriented documentation for Chronicle 4.x.
     cover: /branding/collection-4-0.png
     primary: true
     appendMode: end
     completed: false
     i18n:
       zh-CN:
-        name: 4.0 手册
-        description: 面向任务的 Chronicle 4.0 文档。
+        name: 4.x 手册
+        description: 面向任务的 Chronicle 4.x 文档。
     nodes:
       - id: getting-started
         type: post
@@ -110,7 +110,7 @@ Group 的 `id` 必须为空，读者看到的是 `title`。Group 可以嵌套。
 
 封面显示在合集卡片和详情页顶部。封面怎么展示由 magazine 插件负责（`data/plugins/magazine/config.yml`，`covers: true`）；合集本身只保存图片路径。
 
-用宽图（大约 16:9 或更宽），主体尽量靠近中心。详情页会把同一张图同时用作模糊的全屏背景和清晰的页头。
+选择在原始宽高比下主体仍然清楚的图片。详情页会把它作为清晰的正文前景封面居中显示，最大高度 480px，不再把同一张图用作模糊的页面背景。
 
 ## 在 Manager 中编辑
 

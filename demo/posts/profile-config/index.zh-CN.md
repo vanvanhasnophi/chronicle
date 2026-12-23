@@ -6,7 +6,7 @@ sourceHash: 5b44c2e7
 
 `data/profile.yml` 保存站点的身份信息。4.0 支持**多个 profile**，不只是一个作者：`site` profile 用来生成站点作者卡，友链卡片也可以引用项目或访客 profile。
 
-![Manager 中的 Profiles](profiles.png "Manager → Settings → Profiles")
+![Manager 中的个人资料](profiles.png "Manager → 设置 → 个人资料")
 
 ## 文件结构
 
@@ -15,8 +15,8 @@ profiles:
   site:
     kind: person
     name: Eightyfor
-    bio: Writing about local-first publishing.
-    loc: Shanghai
+    bio: 专注本地优先发布。
+    loc: 上海
     link: https://example.com
     accounts:
       - platform: GitHub
@@ -30,7 +30,7 @@ profiles:
 ```yaml
 kind: person
 name: Eightyfor
-bio: Writing about local-first publishing.
+bio: 专注本地优先发布。
 ```
 
 Chronicle 会把它统一成 `profiles.site`，所以模板和插件拿到的结构是一样的。
@@ -77,7 +77,7 @@ data/pages/about/index.md
 
 渲染在 `/<locale>/p/about/`，和其他静态页一样编辑。标题、摘要和正文都来自 Markdown frontmatter，不来自 `profile.yml`。旧的 `showProfileCard` / `aboutPage` 设置已经移除；页面需要作者卡的话，可以直接在 Markdown 里放一个，或者单独做一个页面区块。
 
-![About 页面](about.png "作为普通静态页的 About 页面")
+![关于页面](about.png "作为普通静态页的关于页面")
 
 ## 编辑个人资料
 

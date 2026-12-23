@@ -1,0 +1,3 @@
+# Slides plugin — enable flag only (its schema wraps settings in "slideshow").
+enabled: true
+slideshow: {}

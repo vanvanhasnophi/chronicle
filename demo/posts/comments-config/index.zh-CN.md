@@ -6,7 +6,7 @@ sourceHash: 9da59039
 
 4.0 里评论是一个插件功能。它可以从磁盘读取静态 JSON 评论，也可以连接自托管的 Waline 服务；目前代码只支持这两种。
 
-![评论设置](settings.png "Manager → Settings → Plugins → Comments")
+![评论设置](settings.png "Manager → 设置 → 插件 → 评论")
 
 ## 设置位置
 
@@ -42,8 +42,8 @@ comments:
 [
   {
     "id": "c1",
-    "name": "Reader",
-    "content": "<p>A comment.</p>",
+    "name": "读者",
+    "content": "<p>一条评论。</p>",
     "date": "2026-11-28T10:00:00.000Z"
   }
 ]

@@ -2,7 +2,7 @@
 title: Site Configuration
 lang: en
 date: 2026-11-28
-updatedAt: 2026-11-29
+updatedAt: 2026-12-20
 tags: guide, site
 author: Eightyfor
 status: published
@@ -52,9 +52,32 @@ homepage:
 
 ## Homepage and appearance
 
-Homepage layout and footer links are covered in [Homepage Configuration](post://homepage-config). Theme, fonts, base colors, branding and the background layer stack are covered in [Appearance Configuration](post://appearance-config).
+Homepage layout and footer links are covered in [Homepage Configuration](post://homepage-config). Color scheme, fonts, base colors, branding and the background layer stack are covered in [Appearance Configuration](post://appearance-config).
 
 Both still live in the same data root: homepage and appearance in `data/site.yml`, the background in `data/background/background.yml`. This article covers the rest of the core file.
+
+## Language packs and color locking
+
+> **Applies to 4.1.0 and later.**
+
+The Appearance page manages both language packs and color locking. The values live in `data/site.yml`:
+
+```yaml
+language:
+  singleLang: true
+  enabled:
+    - zh-CN
+    - en
+appearance:
+  lockColorScheme: false
+```
+
+- `language.singleLang` (default `true`) builds only the first enabled pack at the deployment root: no language prefix, no language routes, and no language menu. Set it to `false` to build one prefixed route tree per enabled pack.
+- `language.enabled` is the ordered list of enabled template packs. **The first entry is the default language.** In the Appearance page's language manager, drag packs between the disabled and enabled columns or use the arrows; drag the enabled list to reorder it.
+- **Color locking** uses `appearance.lockColorScheme`: when true readers stay on `appearance.colorScheme`, the reader switch is hidden, and a light or dark lock removes the unused color CSS at build time. `follow` keeps both schemes because the operating system still chooses.
+- Available packs are listed in `packages/template-astro/src/locales/registry/builtin.json` (built-in) and `registry/installed.json` (installed); each pack is one `src/locales/<code>.json` dictionary. Install a pack from npm on the Plugins page or with `npx chronicle-gen language add <package>`, then enable it in the Appearance page.
+
+Language management stays in the Appearance page for 4.1 and is planned to split into its own page in the next major release. Since 4.1.0, `appearance.locale` is no longer used; `appearance.theme` was renamed to `appearance.colorScheme` (the old key is still read as a fallback). See [Appearance Configuration](post://appearance-config).
 
 ## RSS and analytics
 

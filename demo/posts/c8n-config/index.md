@@ -42,17 +42,17 @@ post:
 
 ```yaml
 collections:
-  - name: 4.0 Manual
-    slug: 4-0-manual
-    description: Task-oriented documentation for Chronicle 4.0.
+  - name: 4.x Manual
+    slug: 4-x-manual
+    description: Task-oriented documentation for Chronicle 4.x.
     cover: /branding/collection-4-0.png
     primary: true
     appendMode: end
     completed: false
     i18n:
       zh-CN:
-        name: 4.0 手册
-        description: 面向任务的 Chronicle 4.0 文档。
+        name: 4.x 手册
+        description: 面向任务的 Chronicle 4.x 文档。
     nodes:
       - id: getting-started
         type: post
@@ -115,7 +115,7 @@ A post can belong to multiple collections. The `primary` collection is used when
 
 The cover image is rendered on the collection card and at the top of the detail page. The magazine plugin owns the cover presentation (`data/plugins/magazine/config.yml`, `covers: true`); the collection itself only stores the image path.
 
-Use a wide image (roughly 16:9 or wider) and keep the subject near the center. The detail page uses the same image as a blurred full-screen backdrop and as the sharp header.
+Choose an image whose subject works at its natural aspect ratio. The detail page shows it as the sharp foreground cover—centered and capped at 480px tall—and never uses it as a blurred page background.
 
 ## Editing in the Manager
 

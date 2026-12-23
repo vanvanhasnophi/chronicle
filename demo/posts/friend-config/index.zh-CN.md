@@ -1,7 +1,6 @@
 ---
 title: 友链配置
 lang: zh-CN
-sourceHash: c849ee7f
 ---
 
 友链页由 friends 插件提供，地址是 `/<locale>/friends/`。4.0 的卡片不再重复存名字、头像和简介，而是指向一个 **profile**，这些信息都从 profile 取。
@@ -13,7 +12,7 @@ sourceHash: c849ee7f
 ```text
 data/
   profile.yml                       profiles（作者卡和友链共用）
-  plugins/friends/config.yml        enabled + friendsGlobalStyle
+  plugins/friends/config.yml        enabled + globalStyle
   plugins/friends/content.yml       cards
 ```
 
@@ -24,16 +23,21 @@ data/
 ```yaml
 # data/plugins/friends/config.yml
 enabled: true
-friendsGlobalStyle: left-sm
+globalStyle: left-sm
 ```
 
-`friendsGlobalStyle` 有三种：
+`globalStyle` 有三种：
 
 | 样式 | 效果 |
 |---|---|
 | `left-sm` | 左侧小头像，卡片紧凑，每行能放更多。 |
 | `left-lg` | 左侧大头像，每行少一些。 |
 | `top-lg` | 大图在上，适合重点展示。 |
+
+>[!NOTE]
+> `friendsGlobalStyle` 已废弃但是仍可以使用。请使用 `globalStyle`。
+
+![友链页不同 globalStyle 效果](image.png "不同 globalStyle 下友链页的显示效果" =x600)
 
 ## 卡片
 
@@ -69,12 +73,12 @@ profiles:
     kind: project
     name: Astro
     avatar: https://astro.build/favicon.svg
-    bio: The web framework behind Chronicle's static site generation.
+    bio: Chronicle 静态站点生成背后的 Web 框架。
     link: https://astro.build
   markdown:
     kind: project
     name: Markdown
-    bio: The plain-text syntax that powers every post.
+    bio: 驱动每篇文章的纯文本语法。
     link: https://commonmark.org
 ```
 

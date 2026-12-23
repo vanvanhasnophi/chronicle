@@ -1,25 +1,29 @@
 ---
 title: 外观配置
 lang: zh-CN
-sourceHash: 37fde0f3
+sourceHash: 81499081
 ---
 
-`data/site.yml` 的 `appearance` 决定站点的视觉默认值：主题、强调色、字体、底色、性能模式和品牌图标。背景图片、视频和图层不在这里，单独放在 `data/background/background.yml`。
+`data/site.yml` 的 `appearance` 决定站点的视觉默认值：配色方案、强调色、字体、底色、性能模式和品牌图标。背景图片、视频和图层不在这里，单独放在 `data/background/background.yml`。
 
-![Manager 中的外观设置](settings.png "Manager → Settings → Appearance")
+> **适用于 4.1.0 及以上版本：** `appearance.theme` 已改名为 `appearance.colorScheme`，`appearance.locale` 已移除，外观设置新增 `lockColorScheme` 开关。旧的 `theme` 键仍作为兼容回退读取。
 
-## 主题与强调色
+![Manager 中的外观设置](settings.png "Manager → 设置 → 外观")
+
+## 配色方案与强调色
 
 ```yaml
 appearance:
-  theme: follow
+  colorScheme: follow
+  lockColorScheme: false
   accent: '#10b981'
 ```
 
-- `theme` —— `follow`、`light` 或 `dark`。`follow` 跟随读者的系统偏好。
+- `colorScheme` —— `follow`、`light` 或 `dark`。`follow` 跟随读者的系统偏好。
+- `lockColorScheme` —— 为 true 时读者固定在 `colorScheme`，切换入口隐藏，并忽略本地保存的偏好。
 - `accent` —— 链接、按钮和强调元素的颜色。
 
-读者仍然可以在站点上切换主题；`theme` 只决定默认值。
+默认情况下读者可以切换配色。打开 Manager 中的 **锁定配色** 后，站点固定在所选默认配色。锁定为浅色或深色时，构建会移除未启用的配色 CSS；锁定为 `follow` 时保留两套样式，由系统决定。该设置位于 `data/site.yml` 的 `appearance.lockColorScheme`，可在外观页编辑。
 
 ## 字体
 
@@ -37,16 +41,16 @@ appearance:
 
 `font` 选择正文字体：`sans`、`serif` 或 `mono`。`fontSources` 可选；设置 `family` 和 `url` 后，Chronicle 会生成 `@font-face`，并把对应的 CSS 变量指向它。不设置就用内置字体栈。
 
-## 语言与性能
+## 性能
 
 ```yaml
 appearance:
-  locale: follow
   defaultPerformanceMode: auto
 ```
 
-- `locale` —— 默认界面语言。配置 schema 支持 `follow`、`en`、`zh-CN` 以及以后新增的语言代码；目前构建出的站点路由是 `en` 和 `zh`。
 - `defaultPerformanceMode` —— `auto`、`full` 或 `reduced`。读者可以自行切换。
+
+语言选择不是 `appearance.locale`。在 4.1 中，语言管理位于同一个外观页，在 `data/site.yml` 保存 `language.singleLang` 和有序的 `language.enabled` 列表；第一项启用的语言包是默认语言。可用语言包来自 `packages/template-astro/src/locales/registry/`（内置与已安装）。请到插件页从 npm 安装语言包；本页提供跳转链接。见[站点配置](post://site-config)。
 
 ## 底色
 

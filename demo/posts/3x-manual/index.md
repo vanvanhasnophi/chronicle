@@ -14,7 +14,7 @@ font: sans
 
 This collection is the frozen manual for Chronicle 3.x. It covers installation, site configuration, profile, collections, friends and comments as they worked on the 3.x line.
 
-The full 3.x chapters are being restored from the 3.x branch. Until then, use the [4.0 Manual](../../p/manual/) for current behavior; the 3.x pages here document the older configuration keys and screens.
+The full 3.x chapters are being restored from the 3.x branch. Until then, use the [4.x Manual](../../p/manual/) for current behavior; the 3.x pages here document the older configuration keys and screens.
 
 ## What is archived here
 
