@@ -4,6 +4,9 @@ autoplay: true
 interval: 5200
 loop: true
 pauseOnHover: true
+transition: slide
+parallax: 0
 showArrows: true
 showDots: true
+showProgress: true
 imageFit: cover
