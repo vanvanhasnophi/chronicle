@@ -32,7 +32,7 @@ function resolveAssetUrl(url: string): string {
   return url;
 }
 
-function readFriends(dir?: string): { cards: unknown[]; globalStyle: string | null } {
+function readFriends(dir?: string): { cards: unknown[]; defaultCardStyle: string | null } {
   const baseDir = dir || getDataContext().dataDir || path.resolve(process.cwd(), 'data');
   const group = loadMergedSiteConfig(baseDir).friends;
   const raw = group && typeof group === 'object' ? group : {};
@@ -53,13 +53,16 @@ function readFriends(dir?: string): { cards: unknown[]; globalStyle: string | nu
       avatar: resolveAssetUrl(String(resolved?.avatar || '')),
     };
   });
-  return { cards, globalStyle: raw.globalStyle ?? raw.friendsGlobalStyle ?? null };
+  return {
+    cards,
+    defaultCardStyle: raw.defaultCardStyle ?? raw.globalStyle ?? raw.friendsGlobalStyle ?? null,
+  };
 }
 
 function enrichSettings(settings: Record<string, any>): void {
-  const { cards, globalStyle } = readFriends();
+  const { cards, defaultCardStyle } = readFriends();
   settings.friendsCards = cards;
-  settings.globalStyle = globalStyle || '';
+  settings.defaultCardStyle = defaultCardStyle || '';
 }
 
 /**

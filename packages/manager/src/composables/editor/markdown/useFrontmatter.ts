@@ -265,29 +265,6 @@ export function resolveEditorPayload(apiPost: ApiPost): {
   }
 }
 
-// ══════════════════════════════════════════════════════
-// @deprecated EditorFm — 新代码使用 ApiPost + resolveEditorPayload
-// ══════════════════════════════════════════════════════
-
-/**
- * @deprecated 新代码使用 ApiPost + resolveEditorPayload(apiPost).metadata 替代。
- *             壳消费的元数据现在直接从 resolveEditorPayload 的返回值获取，
- *             不再需要独立的 EditorFm 类型。
- */
-export interface EditorFm {
-  type: 'article' | 'slides'
-  title: string
-  date: string
-  tags: string[]
-  author: string
-  aiGenerated: boolean
-  cover?: string
-  font: string
-  slideshow: Record<string, any>
-  /** Marp 专属配置（theme, size, paginate 等），仅 slides 类型有值 */
-  marp: Record<string, any>
-}
-
 /** 保存基线快照——用于与当前值比较判断 fmChanged */
 export interface SavedFm {
   title: string
@@ -338,85 +315,6 @@ export function detectType(meta: Record<string, any>): 'article' | 'slides' {
   if (meta.type === 'slides') return 'slides'
   if (meta.marp === true || meta.marp === 'true') return 'slides'
   return 'article'
-}
-
-/**
- * 从 API 标准格式提取结构化 EditorFm。
- *
- * @deprecated 新代码使用 resolveEditorPayload(apiPost) 替代。
- *             extractEditorFm 的职责已拆分：
- *             - 类型判定 + Marp 分离 + 默认值 → 上移到 xxxToApiFormat
- *             - 拆包 → resolveEditorPayload
- *
- * 输入：ApiPost（来自云端 API 或 localFileToApiFormat）
- * 输出：EditorFm — 类型已判定、所有字段有默认值、Marp 键已分离
- *
- * 使用场景：
- *   - 云端加载 → applyLoadedPost 调用
- *   - 本地打开 → updateEditor 调用
- *   - 草稿恢复 → restoreDraft 调用
- */
-export function extractEditorFm(api: ApiPost): EditorFm {
-  // 从 content 中提取 Marp YAML（仅 slides 类型可能存在）
-  const { marp } = extractMarpKeys(api.content, CHRONICLE_FM_KEYS)
-
-  // 类型判定：显式 type > Marp 键启发式
-  const meta: Record<string, any> = {
-    type: api.type,
-    marp: Object.keys(marp).length > 0 ? true : undefined,
-    ...marp,
-  }
-  // 如果有 slideshow 配置也作为判定依据
-  if (api.slideshow && Object.keys(api.slideshow).length > 0) {
-    meta.slideshow = api.slideshow
-  }
-  const type = detectType(meta)
-
-  return {
-    type,
-    title: api.title || '',
-    date: api.date || '',
-    tags: api.tags || [],
-    author: api.author || '',
-    aiGenerated: api.aiGenerated || false,
-    cover: api.cover || '',
-    font: type === 'slides' ? 'sans' : (api.font || 'sans'),
-    slideshow: api.slideshow || {},
-    marp,
-  }
-}
-
-/** @deprecated 使用 detectType(meta) === 'slides' 替代 */
-export function isSlidesMeta(meta: Record<string, any>) {
-  return detectType(meta) === 'slides'
-}
-
-/**
- * 从解析出的 meta + 正文构建本地文件详情对象。
- * 用于本地打开文件时生成 PostMeta 结构。
- *
- * @deprecated 新代码应使用 extractEditorFm() + 直接构建 detail
- */
-export function buildLocalDetail(
-  meta: Record<string, any>,
-  content: string,
-  filename: string,
-  type: 'article' | 'slides',
-) {
-  return {
-    id: null,
-    title: meta.title || filename.replace(/\.[^/.]+$/, ''),
-    date: meta.date || '',
-    updatedAt: '',
-    status: 'local' as const,
-    tags: meta.tags || [],
-    font: meta.font || 'sans',
-    lang: meta.lang || '',
-    author: meta.author || '',
-    aiGenerated: meta.aiGenerated || false,
-    type,
-    content,
-  }
 }
 
 /**
@@ -587,9 +485,8 @@ export function useEditorFrontmatter(options: EditorFrontmatterOptions) {
     readAuthorFromDetail, readAiGeneratedFromDetail,
     normalizeBody,
     parseFrontmatter, stringifyFrontmatter,
-    localFileToApiFormat, detectType, extractEditorFm,
+    localFileToApiFormat, detectType,
     cloudDetailToApiPost, aboutToApiPost, resolveEditorPayload,
-    isSlidesMeta, buildLocalDetail,
     CHRONICLE_FM_KEYS,
   }
 }

@@ -920,8 +920,7 @@ const {
   buildSavedFm, addTag, removeTag, toggleFeatured,
   readAuthorFromDetail, readAiGeneratedFromDetail, normalizeBody,
   parseFrontmatter, stringifyFrontmatter: serializeFrontmatter,
-  localFileToApiFormat, extractEditorFm,
-  isSlidesMeta, buildLocalDetail, CHRONICLE_FM_KEYS,
+  localFileToApiFormat, CHRONICLE_FM_KEYS,
 } = useEditorFrontmatter({ editorType, t })
 
 watch(postLang, (value) => { sourceLocale.value = value || 'zh-CN' }, { immediate: true })

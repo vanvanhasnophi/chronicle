@@ -63,7 +63,7 @@ function normalizeFriendCards(input: any): FriendCard[] {
 
 // Normalize cards and apply global style override when provided by settings
 const friendsCards = normalizeFriendCards(settings?.friendsCards);
-const rawStyle = settings?.globalStyle;
+const rawStyle = settings?.defaultCardStyle;
 const friendsStyle =
   rawStyle === "left-sm" || rawStyle === "left-lg" || rawStyle === "top-lg"
     ? rawStyle

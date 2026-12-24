@@ -1,3 +1,2 @@
-﻿enabled: true
-friendsGlobalStyle: left-sm
-
+enabled: true
+defaultCardStyle: left-sm

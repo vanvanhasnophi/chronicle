@@ -82,7 +82,7 @@ function applyPayload(doc, payload, prefix = []) {
  * 剔除不写入本文件的字段：
  *   - x-persist:false（UI 虚拟：background / backgroundMeta / avatar）
  *   - x-file（跨文件持久化：baseColorLight/Dark → background.yml，单独重置）
- *   - x-site-flag（值存 site.yml 而非本 schema 文件：profile.aboutPage / friends.friendsGlobalStyle）
+ *   - x-site-flag（值存 site.yml 而非本 schema 文件：profile.aboutPage / friends.defaultCardStyle 等）
  *   - $ 前缀虚拟键（$about_edit 等）
  */
 function stripVirtual(defaults, schema) {

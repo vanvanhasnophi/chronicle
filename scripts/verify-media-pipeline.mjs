@@ -115,7 +115,7 @@ try {
   for (const rel of ['plugins/friends/config.yml', 'friends.yml']) {
     if (!fs.existsSync(path.join(dataDir, rel))) continue
     const config = parseYaml(rel)
-    delete config.globalStyle
+    delete config.defaultCardStyle
     writeYaml(rel, config)
   }
   const site = parseYaml('site.yml')

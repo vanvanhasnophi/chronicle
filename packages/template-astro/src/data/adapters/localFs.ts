@@ -19,7 +19,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
-import crypto from 'node:crypto';
 import { renderChronicleMarkdown, setRenderPostId, setRelativeAssetBase, setRenderPageRoute, setRenderProfiles } from '../../utils/content/chronicleMarkdown';
 import { resolveDataDir } from '../dataDir';
 import { hasPostSource, pruneGhostNodes } from '../postSource';
@@ -62,131 +61,6 @@ function readDataFile(filePath: string): Record<string, any> | null {
     if (filePath.endsWith('.yml') || filePath.endsWith('.yaml')) return YAML.parse(raw) ?? null
     return JSON.parse(raw)
   } catch { return null }
-}
-
-// Content-hash cache keyed by (path, size, mtime): a background video is large,
-// and getPublicSettings() runs once per rendered page, so we must not re-read +
-// re-hash the whole file 38× per build. Size+mtime is a safe "did it change"
-// proxy — dev edits bump mtime and recompute the hash.
-const _fileHashCache = new Map<string, string>();
-function fileHash(src: string): string {
-  const stat = fs.statSync(src);
-  const key = `${src}:${stat.size}:${stat.mtimeMs}`;
-  let hash = _fileHashCache.get(key);
-  if (!hash) {
-    hash = crypto.createHash('sha256').update(fs.readFileSync(src)).digest('hex').slice(0, 8);
-    _fileHashCache.set(key, hash);
-  }
-  return hash;
-}
-
-const BG_IMAGE_RE = /\.(jpg|jpeg|png|gif|webp|avif|svg)$/i;
-const BG_VIDEO_RE = /\.(mp4|webm|ogg|mov)$/i;
-// A fallback first-frame poster (background_alt.<ext>) is NOT a background image —
-// it is the <video> poster. Skip it in image discovery so it never "covers" the video.
-const BG_POSTER_RE = /_alt\.(jpg|jpeg|png|gif|webp|avif|svg)$/i;
-
-/** Raster source types the asset pipeline compresses to .webp/.avif siblings. */
-const BG_RASTER_RE = /\.(jpg|jpeg|png|gif)$/i;
-
-/**
- * Build the compressed-variant candidates for a background file, best first:
- * [avif, webp, original]. The asset pipeline (astro.config.mjs) emits
- * `<base>.webp` / `<base>.avif` next to jpg/jpeg/png/gif sources — but ONLY if
- * the variants actually exist on disk at build time, so a variant that wasn't
- * generated (e.g. source already webp/avif, or pipeline skipped) is omitted.
- * JS probes these in order and uses the first that decodes → smallest bytes.
- */
-function backgroundCandidates(file: string, dir: string): string[] {
-  const base = file.replace(/\.[^.]+$/, '');
-  const cands: string[] = [];
-  if (BG_RASTER_RE.test(file)) {
-    for (const ext of ['avif', 'webp']) {
-      const variant = `${base}.${ext}`;
-      try {
-        if (fs.existsSync(path.join(dir, variant))) {
-          cands.push(`/data/background/${variant}?v=${fileHash(path.join(dir, variant))}`);
-        }
-      } catch { /* ignore */ }
-    }
-  }
-  try {
-    cands.push(`/data/background/${file}?v=${fileHash(path.join(dir, file))}`);
-  } catch { /* ignore */ }
-  return cands;
-}
-
-/** Auto-discover background image from data/background/ (poster files are skipped) */
-function readBackgroundUrl(): string {
-  try {
-    const bgDir = path.join(DATA_DIR, 'background')
-    if (!fs.existsSync(bgDir)) return ''
-    const imgs = fs.readdirSync(bgDir).filter(f => BG_IMAGE_RE.test(f) && !f.startsWith('.') && !BG_POSTER_RE.test(f))
-    if (imgs.length === 0) return ''
-    const file = imgs[0]
-    return `/data/background/${file}?v=${fileHash(path.join(bgDir, file))}`
-  } catch { return '' }
-}
-
-/** Candidate list for the bg image (avif > webp > original), empty when no bg. */
-function readBackgroundUrlCandidates(): string[] {
-  try {
-    const bgDir = path.join(DATA_DIR, 'background')
-    if (!fs.existsSync(bgDir)) return []
-    const imgs = fs.readdirSync(bgDir).filter(f => BG_IMAGE_RE.test(f) && !f.startsWith('.') && !BG_POSTER_RE.test(f))
-    if (imgs.length === 0) return []
-    return backgroundCandidates(imgs[0], bgDir)
-  } catch { return [] }
-}
-
-/** Auto-discover the fallback first-frame poster (background_alt.<ext>) for the video. */
-function readBackgroundPoster(): string {
-  try {
-    const bgDir = path.join(DATA_DIR, 'background')
-    if (!fs.existsSync(bgDir)) return ''
-    const posters = fs.readdirSync(bgDir).filter(f => BG_POSTER_RE.test(f) && !f.startsWith('.'))
-    if (posters.length === 0) return ''
-    const file = posters[0]
-    return `/data/background/${file}?v=${fileHash(path.join(bgDir, file))}`
-  } catch { return '' }
-}
-
-/** Candidate list for the poster (avif > webp > original), empty when none. */
-function readBackgroundPosterCandidates(): string[] {
-  try {
-    const bgDir = path.join(DATA_DIR, 'background')
-    if (!fs.existsSync(bgDir)) return []
-    const posters = fs.readdirSync(bgDir).filter(f => BG_POSTER_RE.test(f) && !f.startsWith('.'))
-    if (posters.length === 0) return []
-    return backgroundCandidates(posters[0], bgDir)
-  } catch { return [] }
-}
-
-/** Auto-discover background video from data/background/ (image/poster = above) */
-function readBackgroundVideo(): string {
-  try {
-    const bgDir = path.join(DATA_DIR, 'background')
-    if (!fs.existsSync(bgDir)) return ''
-    const vids = fs.readdirSync(bgDir).filter(f => BG_VIDEO_RE.test(f) && !f.startsWith('.'))
-    if (vids.length === 0) return ''
-    const file = vids[0]
-    return `/data/background/${file}?v=${fileHash(path.join(bgDir, file))}`
-  } catch { return '' }
-}
-
-/** Read background metadata from data/background/background.yml */
-function readBackgroundMeta(): string {
-  const bgMeta = readDataFile(path.join(DATA_DIR, 'background', 'background.yml'))
-  return bgMeta ? JSON.stringify(bgMeta) : ''
-}
-
-/** Read a single key from data/background/background.yml (e.g. backgroundColorLight). */
-function parseBackgroundColor(key: string): string {
-  try {
-    const meta = readDataFile(path.join(DATA_DIR, 'background', 'background.yml'))
-    if (meta && typeof meta === 'object') return String((meta as Record<string, any>)[key] || '')
-  } catch { /* ignore */ }
-  return ''
 }
 
 /** Strip YAML frontmatter, returning the body */
@@ -955,6 +829,10 @@ export function getPublicSettings(): LocalSettings {
       if (block && typeof block === 'object') Object.assign(flat, block)
     }
     if (Object.keys(flat).length > 0) raw = { ...flat, ...raw }
+    // Background is one explicit layer stack. A missing/invalid `layers` field
+    // means "no background"; files in data/background/ are storage only.
+    const backgroundDoc = readDataFile(path.join(DATA_DIR, 'background', 'background.yml')) || {}
+    const backgroundLayers = Array.isArray(backgroundDoc.layers) ? backgroundDoc.layers : []
     const result: Record<string, any> = {
         siteName: raw.siteName || raw.sitename || raw.site_name,
         siteDescription: raw.siteDescription || '',
@@ -965,17 +843,13 @@ export function getPublicSettings(): LocalSettings {
         colorTintColor: raw.colorTintColor,
         colorTintStrength: normalizeColorTintStrength(raw.colorTintStrength),
         accent: raw.accent ?? raw.frontendAccent,
-        background: readBackgroundUrl(),
-        backgroundVideo: readBackgroundVideo(),
-        backgroundPoster: readBackgroundPoster(),
-        backgroundCandidates: readBackgroundUrlCandidates(),
-        backgroundPosterCandidates: readBackgroundPosterCandidates(),
-        backgroundMeta: readBackgroundMeta(),
-        // 背景色持久化在 background.yml（3.1.x）；兼容旧键（baseColor* / backgroundColor* / frontend*）
+        backgroundLayers,
+        // Base colors persist in background.yml; old value aliases stay readable
+        // at this single boundary and are normalised to the canonical fields.
         baseColorLight: raw.baseColorLight ?? raw.backgroundColorLight ?? raw.frontendBackgroundColorLight
-          ?? parseBackgroundColor('baseColorLight') ?? parseBackgroundColor('backgroundColorLight') ?? '',
+          ?? backgroundDoc.baseColorLight ?? backgroundDoc.backgroundColorLight ?? '',
         baseColorDark: raw.baseColorDark ?? raw.backgroundColorDark ?? raw.frontendBackgroundColorDark
-          ?? parseBackgroundColor('baseColorDark') ?? parseBackgroundColor('backgroundColorDark') ?? '',
+          ?? backgroundDoc.baseColorDark ?? backgroundDoc.backgroundColorDark ?? '',
         font: raw.font ?? raw.frontendFont,
         fontSources: raw.fontSources || {},
         // ── 开关按插件分组读取（site.yml 每插件一段，组内开关键 = featureFlag 名）──

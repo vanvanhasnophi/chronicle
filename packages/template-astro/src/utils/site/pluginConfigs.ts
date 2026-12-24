@@ -110,7 +110,7 @@ export function loadMergedSiteConfig(dataDir: string): Record<string, any> {
     }
     if (content) {
       if (!config) {
-        // Legacy root content file also carried config keys (globalStyle /
+        // Legacy root content file also carried config keys (card style /
         // collection navigation); merge everything before the content key.
         Object.assign(section, content)
       }

@@ -59,7 +59,7 @@ writePlugin('reading-experience', {
 })
 writePlugin('friends', {
   enabled: site.friends?.enabled !== false,
-  friendsGlobalStyle: friends.globalStyle ?? 'left-sm',
+  defaultCardStyle: friends.globalStyle ?? 'left-sm',
 }, {
   cards: Array.isArray(friends.cards) ? friends.cards : [],
 })

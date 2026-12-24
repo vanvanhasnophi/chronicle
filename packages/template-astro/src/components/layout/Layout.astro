@@ -139,27 +139,6 @@ const showSiteFooter = showFooter !== false && scrollable !== false;
 const OverlaySlot = getPluginSlot('global-search-overlay', { featureFlags });
 const mediaDomain = String(process.env.MEDIA_DOMAIN || '').replace(/\/$/, '');
 
-function resolveMediaUrl(value: any) {
-  const normalized = String(value || '').trim();
-  if (!normalized) return '';
-  if (/^https?:\/\//i.test(normalized)) return normalized;
-  return normalized;
-}
-
-function normalizeLayoutBackground(raw: any) {
-  if (!raw) return '';
-  if (typeof raw === 'string') return resolveMediaUrl(raw);
-  if (typeof raw !== 'object') return '';
-
-  const backgroundUrl = resolveMediaUrl(raw.url || raw.path || raw.backgroundUrl || raw.generatedPath || raw.sourcePath || '');
-  return {
-    ...raw,
-    url: backgroundUrl,
-    path: String(raw.path || raw.generatedPath || raw.sourcePath || '').replace(/^\/+/, ''),
-    generatedPath: String(raw.generatedPath || raw.path || '').replace(/^\/+/, ''),
-  };
-}
-
 const siteTitle = settings?.siteName || 'Chronicle';
 const displayTitle = title ? `${title} - ${siteTitle}` : siteTitle;
 const metaTitle = pageMeta.title ? `${pageMeta.title} - ${siteTitle}` : displayTitle;
@@ -258,10 +237,8 @@ function accentIsGoldLike(value: string): boolean {
 }
 
 const featuredAlt = accentIsGoldLike(accent);
-const background = normalizeLayoutBackground(settings?.background || '');
-const backgroundMetaRaw = settings?.backgroundMeta || null;
-const backgroundColorLight = settings?.baseColorLight || settings?.backgroundColorLight || '';
-const backgroundColorDark = settings?.baseColorDark || settings?.backgroundColorDark || '';
+const backgroundColorLight = settings?.baseColorLight || '';
+const backgroundColorDark = settings?.baseColorDark || '';
 const font = settings?.font || 'sans';
 const fontSources = (settings?.fontSources || {}) as Record<string, { family?: string; url?: string }>;
 const defaultFontDir = [
@@ -306,79 +283,12 @@ const customFontCss = (() => {
 })();
 const defaultPerformanceMode = settings?.defaultPerformanceMode || 'auto';
 
-// ── Background layer: resolve build-time CSS values ──
-// The background image URL, mode-derived size/position/repeat, blur, and the
-// light/dark overlay + surface colors are all known at build time. Emit them as
-// static CSS so no runtime JS is needed to render the background layer.
-const backgroundImageUrl = typeof background === 'string'
-  ? background
-  : (background && (background as any).url) || '';
-
-let backgroundMeta: any = null;
-try {
-  backgroundMeta = backgroundMetaRaw ? JSON.parse(String(backgroundMetaRaw)) : null;
-} catch (e) { backgroundMeta = null; }
-
-// ── Background video (optional) — preload="none" so it never competes with the
-//    page skeleton; the fallback image below shows first, and the video fades in
-//    over it once its first frame is decodable (layout-init.ts) ──
-const backgroundVideoUrl = typeof settings?.backgroundVideo === 'string'
-  ? settings.backgroundVideo
-  : '';
-const customBackgroundHtml = String(backgroundMeta?.customHtml || '').trim();
-// Explicit fallback first-frame poster (background_alt.<ext>) — shown as the
-// static bg-image while the video loads (no native `poster` attr, to avoid the
-// cached-refresh poster flash).
-const backgroundPosterUrl = typeof settings?.backgroundPoster === 'string'
-  ? settings.backgroundPoster
-  : '';
-// Per-layer video options live on the video layer. The flat video path below is
-// legacy-only: old configs stored these at the top level, so fold them into the
-// generated layer instead of reading them in the renderer.
-
-// Fallback static image shown first (below the video). With a video, prefer the
-// poster (first frame); otherwise the main background image. It stays permanently
-// — the graceful fallback when the video errors or is paused.
-const fallbackImageUrl = backgroundVideoUrl
-  ? (backgroundPosterUrl || backgroundImageUrl)
-  : backgroundImageUrl;
-
-// Compressed-variant candidates (avif > webp > original) for whichever fallback
-// image was chosen. Serialized to data-bg-image as JSON; layout-init.ts probes
-// them in order after FCP and uses the first that decodes → smallest bytes.
-const fallbackCandidates = backgroundVideoUrl
-  ? (settings?.backgroundPosterCandidates?.length
-      ? settings.backgroundPosterCandidates
-      : settings?.backgroundCandidates ?? [])
-  : (settings?.backgroundCandidates ?? []);
-const fallbackBgAttr = fallbackCandidates.length > 1
-  ? JSON.stringify(fallbackCandidates)
-  : (fallbackCandidates[0] || fallbackImageUrl || undefined);
-
 // ── Background layers ───────────────────────────────────────────────
 // Top-first stack: layers[0] is the topmost layer, layers[n-1] the bottom.
 // The renderer walks the array in reverse so the DOM paints bottom → top.
-// At most one video layer is allowed. Legacy flat image/video/customHtml
-// fields are folded into a compatible stack when `layers` is absent.
-const explicitBackgroundLayers = normalizeBackgroundLayers(backgroundMeta?.layers);
-const backgroundLayers: BackgroundLayer[] = explicitBackgroundLayers.length
-  ? explicitBackgroundLayers
-  : [
-      ...(customBackgroundHtml
-        ? [{ type: 'html' as const, preset: 'none', html: customBackgroundHtml }]
-        : []),
-      ...(backgroundVideoUrl
-        ? [{
-            type: 'video' as const,
-            src: backgroundVideoUrl,
-            fallback: backgroundPosterUrl || fallbackImageUrl,
-            autoplay: backgroundMeta?.videoAutoplay !== false,
-            loop: backgroundMeta?.videoLoop !== false,
-            playbackRate: Number(backgroundMeta?.videoPlaybackRate ?? 1) || 1,
-          }]
-        : []),
-      ...(fallbackImageUrl ? [{ type: 'image' as const, src: fallbackImageUrl }] : []),
-    ];
+// At most one video layer is allowed. There is no implicit fallback model:
+// an absent or invalid `layers` field means no background.
+const backgroundLayers: BackgroundLayer[] = normalizeBackgroundLayers(settings?.backgroundLayers);
 
 function layerImageFit(layer: BackgroundLayer) {
   if (layer.mode === 'contain') return 'contain';
@@ -495,68 +405,10 @@ function textureMaskStyle(layer: BackgroundLayer) {
   };
 }
 
-const bgMode = backgroundMeta?.mode || 'cover';
-const bgCompression = Number(backgroundMeta?.compressionFactor ?? backgroundMeta?.compression ?? backgroundMeta?.bgCompression ?? backgroundMeta?.scale ?? 1);
-const bgScale = Number(backgroundMeta?.size || 100);
-const bgEffectiveScale = Number.isFinite(bgCompression) && bgCompression > 0 ? bgCompression : 1;
-
-let bgImagePosition = 'center';
-let bgImageSize = 'cover';
-let bgImageRepeat = 'no-repeat';
-switch (bgMode) {
-  case 'contain':
-    bgImageSize = 'contain';
-    break;
-  case 'fill':
-    bgImageSize = '100% 100%';
-    break;
-  case 'tile':
-    bgImagePosition = '0 0';
-    bgImageSize = `${bgScale * bgEffectiveScale}%`;
-    bgImageRepeat = 'repeat';
-    break;
-  case 'custom':
-    bgImagePosition = `${backgroundMeta?.posX ?? 50}% ${backgroundMeta?.posY ?? 50}%`;
-    bgImageSize = `${bgScale * bgEffectiveScale}%`;
-    bgImageRepeat = 'no-repeat';
-    break;
-  case 'cover':
-  default:
-    bgImagePosition = 'center';
-    bgImageSize = 'cover';
-    bgImageRepeat = 'no-repeat';
-}
-
-const bgBlur = Number(backgroundMeta?.blur || 0);
-
 const hasSurfaceLight = Boolean(backgroundColorLight);
 const hasSurfaceDark = Boolean(backgroundColorDark);
 
-// 遮罩/模糊属于「背景层」而非「图片」——有图或有视频都应生效，否则纯视频背景
-// 会漏掉 background.yml 里配置的 overlay + blur。
-const hasBackgroundMedia = backgroundLayers.length > 0 || Boolean(fallbackImageUrl || backgroundVideoUrl);
-
 let backgroundCss = '';
-if (fallbackImageUrl) {
-  // NOTE: background-image URL is intentionally NOT inlined here. A CSS
-  // background-image starts downloading the moment the style is parsed, i.e.
-  // at +0ms on the critical path — measured +13.6x FCP (260ms→3552ms) on a
-  // 188KB bg under contended bandwidth. The URL lives only in data-bg-image
-  // and is applied by JS (layout-init.ts) AFTER first paint, same as the video.
-  backgroundCss += '#chr-bg-layer .bg-image {\n';
-  backgroundCss += `  background-size: ${bgImageSize} !important;\n`;
-  backgroundCss += `  background-position: ${bgImagePosition} !important;\n`;
-  backgroundCss += `  background-repeat: ${bgImageRepeat} !important;\n`;
-  backgroundCss += '}\n';
-}
-if (hasBackgroundMedia) {
-  if (bgBlur > 0) {
-    backgroundCss += '#chr-bg-layer .bg-overlay {\n';
-    backgroundCss += `  backdrop-filter: blur(${bgBlur}px);\n`;
-    backgroundCss += `  -webkit-backdrop-filter: blur(${bgBlur}px);\n`;
-    backgroundCss += '}\n';
-  }
-}
 if (hasSurfaceLight || hasSurfaceDark) {
   if (hasSurfaceLight) backgroundCss += `:root { --bg-surface-color-light: ${backgroundColorLight}; --chr-seed-surface-light: ${backgroundColorLight}; }\n`;
   if (hasSurfaceDark) backgroundCss += `:root { --bg-surface-color-dark: ${backgroundColorDark}; --chr-seed-surface-dark: ${backgroundColorDark}; }\n`;
@@ -756,17 +608,15 @@ const ANALYTICS_GA_ID = String(process.env.GA_MEASUREMENT_ID || analyticsCfg.gaM
     {globalCssUrl ? <link rel="stylesheet" href={globalCssUrl} /> : null}
     {utilitiesCssUrl ? <link rel="stylesheet" href={utilitiesCssUrl} /> : null}
 
-    <!-- Background layer CSS: image + mode + blur + overlay/surface colors resolved at build time -->
+    <!-- Background surface colors resolved at build time -->
     {backgroundCss ? <style is:inline set:html={backgroundCss}></style> : null}
 
-    <script define:vars={{ colorScheme, colorMode, accent, background, backgroundMeta, backgroundColorLight, backgroundColorDark, font, featureFlags, analyticsCfg }}>
+    <script define:vars={{ colorScheme, colorMode, accent, backgroundColorLight, backgroundColorDark, font, featureFlags, analyticsCfg }}>
       // 将settings传递给客户端
       window.__CHRONICLE_SETTINGS__ = {
         colorScheme,
         colorMode,
         accent,
-        background,
-        backgroundMeta,
         backgroundColorLight,
         backgroundColorDark,
         font,
@@ -804,7 +654,7 @@ const ANALYTICS_GA_ID = String(process.env.GA_MEASUREMENT_ID || analyticsCfg.gaM
     <!-- The inline isolation is a hard guarantee: every .bg-layer z-index is
          local to this stack, so even a layer with z-index >= 1 cannot rise above
          #app / detail-cover-bg when theme CSS or a cascade override is missing. -->
-    <div id="chr-bg-layer" transition:persist="background-layer" data-bg-image={fallbackBgAttr} style="isolation:isolate;z-index:var(--chr-z-background)">
+    <div id="chr-bg-layer" transition:persist="background-layer" style="isolation:isolate;z-index:var(--chr-z-background)">
       <div class="bg-surface"></div>
       {[...backgroundLayers].reverse().map((layer) => {
         const themeClass = layer.displayMode === 'light' ? 'bg-layer--light-only' : layer.displayMode === 'dark' ? 'bg-layer--dark-only' : '';

@@ -164,14 +164,8 @@ export interface LocalSettings {
     colorTintColor?: string;
     colorTintStrength?: number;
     accent?: string;
-    background?: unknown;
-    backgroundVideo?: string;
-    backgroundPoster?: string;
-    /** Compressed variants for the bg image, best first (avif > webp > original). */
-    backgroundCandidates?: string[];
-    /** Compressed variants for the poster, best first (avif > webp > original). */
-    backgroundPosterCandidates?: string[];
-    backgroundMeta?: string;
+    /** The only background model: an explicit, top-first layer stack. */
+    backgroundLayers?: unknown[];
     baseColorLight?: string;
     baseColorDark?: string;
     /** @deprecated 旧名——兼容读取 */
@@ -181,8 +175,8 @@ export interface LocalSettings {
     fontSources?: Record<string, { family?: string; url?: string }>;
     featureFlags?: Record<string, boolean>;
     friendsCards?: unknown;
-    globalStyle?: unknown;
-  friendsGlobalStyle?: unknown;
+    /** Default layout for every friend card (`left-sm` / `left-lg` / `top-lg`). */
+    defaultCardStyle?: unknown;
     homepageMode?: string;
     /** Active homepage cover source: auto | theme | custom-html | plugin:<id>. */
     coverDeck?: string;

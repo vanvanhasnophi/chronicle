@@ -185,7 +185,7 @@ function migrateProfile(legacy) {
 
 function migrateFriends(legacy) {
   const doc = readDoc('friends.yml')
-  if (legacy.globalStyle) doc.setIn(['globalStyle'], str(legacy.globalStyle))
+  if (legacy.globalStyle) doc.setIn(['defaultCardStyle'], str(legacy.globalStyle))
   doc.setIn(['cards'], (legacy.cards || []).map((card) => ({
     name: str(card.name),
     avatar: str(card.avatar),

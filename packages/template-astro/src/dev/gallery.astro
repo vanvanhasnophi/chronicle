@@ -69,14 +69,7 @@ const mermaidUiText = {
   notPrerendered: t('preview.mermaid.notPrerendered'),
 };
 
-let backgroundLayers: any[] = [];
-let backgroundMode = 'cover';
-try {
-  const rawMeta = settings?.backgroundMeta;
-  const meta = typeof rawMeta === 'string' ? JSON.parse(rawMeta) : rawMeta;
-  if (Array.isArray(meta?.layers)) backgroundLayers = meta.layers;
-  backgroundMode = String(meta?.mode || 'cover');
-} catch {}
+const backgroundLayers: any[] = Array.isArray(settings?.backgroundLayers) ? settings.backgroundLayers : [];
 const layerSummary = backgroundLayers.map((layer, index) => {
   const detail = layer?.type === 'html'
     ? [layer.htmlType || 'html', layer.preset || layer.texture || layer.html || 'custom'].filter(Boolean).join(' / ')

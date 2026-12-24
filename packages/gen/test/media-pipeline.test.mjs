@@ -231,10 +231,10 @@ test('background layers request compressed candidates for all fit modes', () => 
   assert.match(studio, /previewCssImage\(url, 'hero'\)/)
   assert.match(layerRenderer, /previewCssImage\(url, 'hero'\)/)
   assert.match(layerRenderer, /previewMediaSrcset\(layer\.fallback, 'avif', 'hero'\)/)
-  // Legacy directory background + legacy candidate fields stay in 4.x.
-  assert.match(layout, /explicitBackgroundLayers\.length/)
-  assert.match(layout, /settings\?\.backgroundCandidates/)
-  assert.match(layout, /backgroundPosterCandidates/)
+  // 5.0 has one background model: explicit layers only. No legacy directory
+  // discovery, candidate probing, or implicit fallback may reach the renderer.
+  assert.match(layout, /normalizeBackgroundLayers\(settings\?\.backgroundLayers\)/)
+  assert.doesNotMatch(layout, /explicitBackgroundLayers|settings\?\.backgroundCandidates|backgroundPosterCandidates|backgroundMeta|backgroundVideoUrl|backgroundPosterUrl/)
 })
 
 test('background video target height follows layer geometry, not global blur', () => {

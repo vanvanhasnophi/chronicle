@@ -136,7 +136,7 @@
       },
       "default": []
     },
-    "friendsGlobalStyle": {
+    "defaultCardStyle": {
       "type": "string",
       "default": "left-sm",
       "enum": [
@@ -149,8 +149,8 @@
       "x-preview-type": "card-style",
       "x-order": 1,
       "title": {
-        "en": "Card Global Style",
-        "zh-CN": "卡片全局样式"
+        "en": "Default Card Style",
+        "zh-CN": "默认卡片样式"
       },
       "x-options": [
         {
@@ -176,8 +176,8 @@
         }
       ],
       "description": {
-        "en": "Global card layout (stored in plugin config)",
-        "zh-CN": "卡片全局布局（存入插件配置）"
+        "en": "Default layout for every friend card (stored in plugin config)",
+        "zh-CN": "所有友链卡片的默认布局（存入插件配置）"
       }
     }
   },
