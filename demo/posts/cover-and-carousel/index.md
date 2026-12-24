@@ -1,5 +1,5 @@
 ---
-title: "Covers & Carousel: A Calm First Screen"
+title: "Covers & Carousel"
 lang: en
 date: 2026-12-22
 updatedAt: 2026-12-23
@@ -14,16 +14,6 @@ font: sans
 
 This guide describes two related features: the optional cover image attached to an article, and the built-in Carousel plugin for the homepage. Both follow the same rule: presentation should support the content, not replace it. This article is also a working demo of the article-cover settings.
 
-## Prerequisites: enable the Carousel plugin
-
-The Carousel is a built-in plugin, but it must be enabled before it can be used.
-
-1. In the CMS sidebar, open **Plugins**.
-2. Select **Carousel**.
-3. Enable the plugin with its enable switch and save.
-4. After enabling, configure each carousel instance where it is used. The plugin page stores only plugin-wide behavior defaults in `config.yml`; it has no shared slides or `content.yml`. Use **Site → Home → Configure** for the cover deck, and each carousel card’s settings for card instances.
-
-When the plugin is disabled, its content and settings are read-only, and it is not available as a homepage cover source or card-flow card type. After enabling it, choose whether and where it appears on the homepage in **Site → Home**.
 
 ## Article covers
 
@@ -55,6 +45,19 @@ Blog-list Featured cards remain text-only and keep their text-only size. Compact
 Compact covers use the 480w AVIF/WebP thumbnail with native lazy loading, async decoding, and low fetch priority. Up to 768px wide they are not requested. No cover should move the text it belongs to.
 
 ## Carousel configuration
+
+## Prerequisites: enable the Carousel plugin
+
+> [!NOTE]
+> 
+> The Carousel is a built-in plugin, but it must be enabled beforehand in the Following steps:
+> 1. In the CMS sidebar, open **Plugins**.
+> 2. Select **Carousel**.
+> 3. Enable the plugin with its enable switch and save.
+> 4. After enabling, configure each carousel instance where it is used. The plugin page stores only plugin-wide behavior defaults in `config.yml`; it has no shared slides or `content.yml`. Use **Site → Home → Configure** for the cover deck, and each carousel card’s settings for card instances.
+>
+> When the plugin is disabled, its content and settings are read-only, and it is not available as a homepage cover source or card-flow card type. After enabling it, choose whether and where it appears on the homepage in **Site → Home**.
+
 
 The carousel is a data model, not a reusable content library. `data/plugins/carousel/config.yml` stores only the enable flag and behavior defaults. Slides and overrides belong to each placement: the cover deck uses `homepage.coverCarousel`, while each card uses its own `config` object.
 
@@ -175,23 +178,5 @@ When a manual slide omits `image`, the carousel rotates through three built-in s
 
 The article cover's FilePreviewModal uses the original image URL. Cover figures and list thumbnails are separate views of the same asset, with their own loading rules; hiding a mobile thumbnail also avoids reserving space for it.
 
-## Performance validation
-
-The homepage carousel's layout CSS is included in first paint through the plugin critical contract, preventing the hero from moving when component CSS is deferred. The wider layout regression test suite covers carousel and cover behaviour.
-
-The repository also ships a production performance check:
-
-```bash
-npm run test:performance        # production build speed + runtime CLS/LCP/TBT
-```
-
-It can compare against an earlier Git ref and write JSON plus a self-contained HTML report:
-
-```bash
-npm run test:performance -- --baseline HEAD~1 --build-runs 3 --runtime-runs 2 \
-  --json reports/performance/latest.json --html reports/performance/latest.html
-```
-
-The benchmark uses Slow 4G with 4× CPU slowdown on desktop and mobile, and records real layout-shift sources. Performance is treated as a constraint: an image that is not displayed on mobile should not merely be invisible, but should not be requested.
 
 For related configuration, continue with [Homepage Configuration](post://homepage-config) and [Site Configuration](post://site-config).
